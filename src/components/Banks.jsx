@@ -181,9 +181,10 @@ export default function Banks() {
           כוח הבחירה שלכם
         </span>
         <h2 className="banks-title mt-4 max-w-3xl text-3xl font-black leading-tight text-ink md:text-6xl">
-          עובדת עם <span className="text-brand">כולם.</span>
-          <br />
-          מחויבת רק לכם.
+          <span className="block translate-x-[10%]">
+            עובדת עם <span className="text-brand">כולם.</span>
+          </span>
+          <span className="block -translate-x-[10%]">מחויבת רק לכם.</span>
         </h2>
         <p className="banks-title mt-6 max-w-xl text-lg leading-relaxed text-charcoal/70">
           גישה למגוון בנקים, חברות ביטוח וגופי מימון מאפשרת לי להתאים עבורכם

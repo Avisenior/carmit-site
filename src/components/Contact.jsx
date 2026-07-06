@@ -11,6 +11,7 @@ const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(max-width
 export default function Contact() {
   const ref = useRef(null)
   const [form, setForm] = useState({ name: '', phone: '', topic: 'רכישת דירה', other: '' })
+  const [file, setFile] = useState(null)
   // במובייל הטופס נפתח כחלון בלחיצה — לא מכסה את הגינה
   const [openForm, setOpenForm] = useState(false)
 
@@ -32,12 +33,22 @@ export default function Contact() {
     return () => ctx.revert()
   }, [])
 
-  // בלי שרת — הטופס שולח את הפרטים ישירות לוואטסאפ של כרמית
-  const submit = (e) => {
+  // בלי שרת — הטופס שולח את הפרטים ישירות לוואטסאפ של כרמית.
+  // צורף קובץ? בטלפון נפתח חלון השיתוף של המכשיר (הקובץ + ההודעה → וואטסאפ);
+  // בדפדפן בלי תמיכה בשיתוף קבצים — נופלים להודעת טקסט רגילה.
+  const submit = async (e) => {
     e.preventDefault()
     const topic = form.topic === 'אחר' && form.other.trim() ? `אחר — ${form.other.trim()}` : form.topic
-    const msg = `היי כרמית! אשמח לשיחת ייעוץ.%0Aשם: ${encodeURIComponent(form.name)}%0Aטלפון: ${encodeURIComponent(form.phone)}%0Aנושא: ${encodeURIComponent(topic)}`
-    window.open(`https://wa.me/972523770476?text=${msg}`, '_blank', 'noopener')
+    const plain = `היי כרמית! אשמח לשיחת ייעוץ.\nשם: ${form.name}\nטלפון: ${form.phone}\nנושא: ${topic}`
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: plain, title: 'פנייה לכרמית' })
+        return
+      } catch {
+        /* המשתמש ביטל את השיתוף — ממשיכים לוואטסאפ טקסט */
+      }
+    }
+    window.open(`https://wa.me/972523770476?text=${encodeURIComponent(plain)}`, '_blank', 'noopener')
   }
 
   const formCard = (
@@ -109,6 +120,20 @@ export default function Contact() {
           placeholder={form.topic === 'אחר' ? 'ספרו לי בקצרה במה מדובר...' : 'לבחירת "אחר" — פירוט חופשי'}
           aria-label="פירוט הנושא"
         />
+        {/* צירוף קובץ (אופציונלי) — בטלפון נשלח יחד עם ההודעה דרך חלון השיתוף */}
+        <label className="mt-2.5 flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/70 transition-colors active:border-brand md:py-2.5">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
+          </svg>
+          <span className="truncate">{file ? file.name : 'צירוף קובץ (לא חובה)'}</span>
+          <input
+            type="file"
+            className="hidden"
+            accept="image/*,.pdf"
+            onChange={(e) => setFile(e.target.files?.[0] || null)}
+            aria-label="צירוף קובץ"
+          />
+        </label>
         <button type="submit" className="btn-primary mt-3 w-full !py-2.5 !text-sm md:mt-4 md:!py-3 md:!text-base">
           דברו איתי 💬
         </button>
