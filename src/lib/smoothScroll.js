@@ -18,16 +18,24 @@ if (typeof window !== 'undefined') window.__lenis = lenis
 
 // עוגנים (#about וכו') דרך Lenis — ה-CSS smooth הוסר כי הוא מתנגש איתו.
 // האצלה גלובלית אחת מכסה את התפריט, הפוטר, האינדיקטור וכל כפתור עוגן.
+// חשוב: במערכת הכרטיסיות התוכן מלא רק בתוך אזור ההחזקה של הסקשן —
+// לכן נוחתים ב-18% מהתקדמות הסקשן (הכרטיסיה נעולה במרכז), לא בראשו.
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]')
     if (!a) return
-    const target = a.getAttribute('href')
-    if (!target || target === '#') return
-    const el = document.querySelector(target)
+    const hash = a.getAttribute('href')
+    if (!hash || hash === '#') return
+    const el = document.querySelector(hash)
     if (!el) return
     e.preventDefault()
-    lenis.scrollTo(el, { duration: 1.2, offset: -80 })
+    if (hash === '#main' || hash === '#top' || hash === '#hero') {
+      lenis.scrollTo(0, { duration: 1.2 })
+      return
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY
+    const travel = Math.max(0, el.offsetHeight - window.innerHeight)
+    lenis.scrollTo(top + travel * 0.25, { duration: 1.3 })
   })
 }
 
