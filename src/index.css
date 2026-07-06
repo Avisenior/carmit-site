@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  /* רקע כהה ל-overscroll bounce ב-iOS — בלי הבזק לבן בקצוות הדף */
+  background-color: #2b2b2d;
+  /* עצירה יבשה בקצוות — בלי קפיץ בסוף הדף ובלי נדידה אופקית (שרשור מהמדפים) */
+  overscroll-behavior: none;
+  overflow-x: clip;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background-color: #f7f5f2;
+  color: #3e3e40;
+  /* hidden יוצר scroll container שהורג sticky ב-Safari — clip לא */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* chevron herringbone pattern — echoes the business card background */
+.chevron-bg {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(62, 62, 64, 0.035) 0px,
+      rgba(62, 62, 64, 0.035) 2px,
+      transparent 2px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(62, 62, 64, 0.035) 0px,
+      rgba(62, 62, 64, 0.035) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+}
+
+/* global noise overlay */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 text-lg font-bold text-white transition-all duration-300;
+  box-shadow: 0 12px 30px -10px rgba(232, 129, 60, 0.55);
+}
+.btn-primary:hover {
+  transform: scale(1.03);
+  background-color: #d96f28;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-charcoal/20 px-8 py-4 text-lg font-bold text-charcoal transition-all duration-300;
+}
+.btn-ghost:hover {
+  transform: translateY(-1px);
+  border-color: #e8813c;
+  color: #e8813c;
+}
+
+::selection {
+  background: #e8813c;
+  color: #fff;
+}
+
+/* סמן מותאם — נקודה כתומה + טבעת בשפה של כרמית */
+html.custom-cursor,
+html.custom-cursor a,
+html.custom-cursor button,
+html.custom-cursor input,
+html.custom-cursor select,
+html.custom-cursor textarea,
+html.custom-cursor label {
+  cursor: none;
+}
+
+.cursor-dot {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e8813c;
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: absolute;
+  top: -19px;
+  left: -19px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(232, 129, 60, 0.85);
+  transition: width 0.25s, height 0.25s, top 0.25s, left 0.25s, border-color 0.25s;
+  will-change: transform;
+}
+
+.cursor-ring.cursor-ring-active {
+  top: -28px;
+  left: -28px;
+  width: 56px;
+  height: 56px;
+  border-color: rgba(232, 129, 60, 0.45);
+}
+
+/* ===== התאמות נגישות (תקן 5568 / WCAG AA) ===== */
+
+/* הגדלת טקסט — כל האתר ב-rem, אז שינוי בסיס מגדיל הכל פרופורציונלית */
+html.a11y-font1 {
+  font-size: 112.5%;
+}
+html.a11y-font2 {
+  font-size: 125%;
+}
+
+/* ניגודיות גבוהה — מחשיכים את הווידאו והרקעים כך שטקסט לבן בולט חזק */
+html.a11y-contrast video {
+  filter: brightness(0.35) contrast(0.95) !important;
+}
+html.a11y-contrast body {
+  background-color: #000;
+}
+html.a11y-contrast .bg-white\/10,
+html.a11y-contrast .bg-white\/15 {
+  background-color: rgba(0, 0, 0, 0.72) !important;
+}
+
+/* עצירת אנימציות ותנועה */
+html.a11y-noanim *,
+html.a11y-noanim *::before,
+html.a11y-noanim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.a11y-noanim .cursor-dot,
+html.a11y-noanim .cursor-ring {
+  display: none !important;
+}
+html.a11y-noanim.custom-cursor,
+html.a11y-noanim.custom-cursor a,
+html.a11y-noanim.custom-cursor button,
+html.a11y-noanim.custom-cursor input,
+html.a11y-noanim.custom-cursor select,
+html.a11y-noanim.custom-cursor label {
+  cursor: auto;
+}
+
+/* הדגשת קישורים */
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* פוקוס מקלדת ברור תמיד */
+:focus-visible {
+  outline: 3px solid #e8813c;
+  outline-offset: 2px;
+}

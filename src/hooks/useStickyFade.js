@@ -1,0 +1,57 @@
+import { useEffect } from 'react'
+
+// אפקט הכרטיסיות של המסע — הכול מונע גלילה בלבד (שום דבר לא זז לבד):
+// mode="zoom" (ברירת מחדל): הכרטיסיה נכנסת מבפנים כלפי חוץ עם הגלילה
+//   (סקייל + עלייה קלה אל מרכז המסך), ננעלת במרכז, ואז מתפוגגת כמו ב-HERO.
+// mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה — נשאר כמו שאושר).
+// אם התוכן גבוה מהמסך — זרימה רגילה כדי שלא ייחתך.
+export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom' } = {}) {
+  useEffect(() => {
+    const el = innerRef.current
+    const sec = sectionRef.current
+    if (!el || !sec) return
+
+    // האם התוכן גולש מקופסת המסך של עצמו? (השוואה ל-innerHeight נשברת ב-iOS —
+    // סרגל הכתובות מקטין אותו מתחת ל-100vh והאפקט היה מכבה את עצמו במכשיר אמיתי)
+    const fits = el.scrollHeight <= el.clientHeight + 8
+    if (!fits) {
+      el.style.opacity = ''
+      el.style.visibility = ''
+      return
+    }
+
+    el.style.position = 'fixed'
+    el.style.top = '0'
+    el.style.left = '0'
+    el.style.right = '0'
+    el.style.height = '100vh'
+    el.style.height = '100dvh'
+    el.style.willChange = 'transform, opacity'
+
+    const clamp = (v) => Math.max(0, Math.min(1, v))
+    const onScroll = () => {
+      const r = sec.getBoundingClientRect()
+      const vh = window.innerHeight
+      const total = r.height - vh
+      const p = total > 0 ? -r.top / total : 0
+      // כניסה בזמן שהכרטיסיה מגיעה: מתחילה כשחצי מהסקשן על המסך (אחרי שהקודמת
+      // כבר נמוגה לגמרי — בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
+      const arrival = 1 - r.top / vh
+      const enter = clamp((arrival - 0.5) / 0.5)
+      const exit = p < start ? 0 : clamp((p - start) / span)
+      const o = Math.min(enter, 1 - exit)
+      el.style.opacity = o
+      el.style.visibility = o <= 0.01 ? 'hidden' : 'visible'
+      el.style.pointerEvents = o < 0.5 ? 'none' : ''
+      if (mode === 'zoom') {
+        // מבפנים כלפי חוץ: צומח מ-88% ועולה 70px אל המרכז, צמוד לגלילה
+        const ty = (1 - enter) * 70
+        const sc = 0.88 + enter * 0.12 + exit * 0.05
+        el.style.transform = `translateY(${ty}px) scale(${sc.toFixed(4)})`
+      }
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [sectionRef, innerRef, start, span, mode])
+}

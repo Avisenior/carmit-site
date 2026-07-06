@@ -1,0 +1,95 @@
+======================================================================
+   פרומפטים מוכנים להעתקה — תמונות הבית לאתר של כרמית
+======================================================================
+
+הוראות פשוטות:
+1. כל פרומפט למטה מוכן להעתקה מלאה (הכל כבר בפנים, אין מה להוסיף).
+2. מעל כל פרומפט כתוב:
+   - "רפרנס:" = אילו תמונות לצרף, ובאיזה סדר (חשוב!).
+   - "שם הקובץ להורדה:" = איך לשמור את התמונה שתוריד.
+3. הפרומפטים כבר מפנים למודל במפורש: @image1, @image2 —
+   לכן חובה לצרף את התמונות בדיוק בסדר שכתוב תחת "רפרנס:".
+   image1 = תמיד הבית מבחוץ (house_exterior).
+   image2 = החדר הקודם (אם יש).
+4. ייצר ביחס 16:9, ברזולוציה הכי גבוהה שאפשר.
+5. תמיד קודם תמונה 1 (הבית מבחוץ) — היא הרפרנס של כל השאר.
+
+======================================================================
+   1. הבית מבחוץ (זה גם ה-HERO)
+======================================================================
+
+רפרנס: אין (זו התמונה הראשונה).
+שם הקובץ להורדה:  house_exterior
+
+--- העתק מכאן ---
+Ultra-realistic architectural photograph of a luxury modern two-story villa exterior at blue-hour dusk, front elevation, symmetrical framing, wide 16:9. Two full floors plus a rooftop terrace with glass balustrades. Large floor-to-ceiling panoramic windows revealing warmly lit interiors. Wide light-grey wooden deck steps with embedded step lights leading up to double glass entry doors. Sculptural planters with tropical plants and ornamental grasses framing the entrance. Dark charcoal vertical timber-slat cladding contrasted with crisp white smooth stucco volumes, a curved white corner element with hidden warm LED cove strip. Blue-hour sky with soft lavender-grey clouds, warm 2700K interior glow, recessed warm downlights under the cantilevered balconies, uplights on plants. Cypress and palm silhouettes behind the roofline. Photorealistic, full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no cars, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   2. הכניסה (לובי כפול-גובה)
+======================================================================
+
+רפרנס: image1 = house_exterior
+שם הקובץ להורדה:  story_entry
+
+--- העתק מכאן ---
+Generate the INTERIOR entrance foyer of the exact same villa shown in @image1. Keep the identical architecture, materials, colours and mood of @image1: the same charcoal vertical timber-slat walls, the same crisp white curved stucco volume with hidden warm LED cove strip, the same dark grey aluminium window frames and floor-to-ceiling glazing, the same warm 2700K lighting and deep blue-hour dusk sky with cypress and palm silhouettes seen in @image1. This is the space right behind the double glass entry doors of @image1. Photorealistic interior architectural wide shot standing just inside the double glass entry doors, looking into the grand double-height foyer: floating oak staircase with glass balustrade on the left, sculptural cascading pendant chandelier overhead, curved white cove-lit wall on the right, view straight down the hall through to the warmly lit open living space and the dusk garden beyond. Light grey large-format stone tiles, warm oak stair treads with step lighting. Full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   3. המטבח
+======================================================================
+
+רפרנס (בסדר הזה!): image1 = house_exterior , image2 = story_entry
+שם הקובץ להורדה:  story_kitchen
+
+--- העתק מכאן ---
+Generate the KITCHEN of the exact same villa. Match the exterior architecture and mood of @image1 and continue the identical interior style, materials, floor, wall panelling and lighting already established in @image2 (the entrance foyer) — same charcoal vertical timber-slat walls, same crisp white curved stucco with hidden warm LED cove, same light grey large-format stone floor, same dark grey window frames, same warm 2700K lighting and blue-hour dusk sky as @image1 and @image2. Photorealistic interior architectural wide shot of the open kitchen that opens off the foyer of @image2: long white marble waterfall island with four oak bar stools, dark charcoal timber-slat cabinetry wall with integrated black appliances, brass pendant lights over the island, fresh vegetables, a fruit bowl and herbs styled on the counter, floor-to-ceiling window at the end showing the dusk garden, open sightline to the living room on the left. Honed white marble with grey veining, brushed brass fixtures, under-cabinet warm LED strips. Full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   4. הסלון השקוע
+======================================================================
+
+רפרנס (בסדר הזה!): image1 = house_exterior , image2 = story_kitchen
+שם הקובץ להורדה:  story_living
+
+--- העתק מכאן ---
+Generate the LIVING ROOM of the exact same villa. Match the exterior architecture and mood of @image1 and continue the identical interior style, materials, floor, wall panelling, ceiling and lighting already established in @image2 (the kitchen) — same charcoal vertical timber-slat walls, same crisp white curved stucco with hidden warm LED cove, same light grey large-format stone floor, same dark grey window frames, same warm 2700K lighting and blue-hour dusk sky. Photorealistic interior architectural wide shot of the sunken luxury living room adjoining the kitchen of @image2: large cream boucle modular sofa around a travertine coffee table, curved white cove-lit ceiling, charcoal timber-slat media wall with a long linear fireplace flickering and a mounted TV, full-height sliding glass wall showing the dusk terrace, garden and pool. Soft wool rug, olive tree in a black planter, warm table lamps. Full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   5. חדר שינה של ההורים + חדר אמבטיה
+======================================================================
+
+רפרנס (בסדר הזה!): image1 = house_exterior , image2 = story_living
+שם הקובץ להורדה:  story_bedroom
+
+--- העתק מכאן ---
+Generate the MASTER SUITE of the exact same villa. Match the exterior architecture and mood of @image1 and continue the identical interior style, materials, floor, wall panelling and lighting already established in @image2 (the living room) — same charcoal vertical timber-slat walls, same crisp white stucco with hidden warm LED cove, same warm oak flooring, same dark grey window frames, same warm 2700K lighting and blue-hour dusk sky. Photorealistic interior architectural wide shot of the master bedroom: king bed with a tall upholstered taupe headboard and crisp white bedding facing a floor-to-ceiling window with the dusk sky; on the right, through a wide opening, the open ensuite bathroom is visible — freestanding white oval bathtub, backlit mirror, oak double vanity, brushed brass taps. Warm bedside lamps on stone nightstands, sheer linen curtains, charcoal timber-slat wall behind the headboard with hidden warm LED cove. Full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   6. הגינה בלילה (סוף המסע)
+======================================================================
+
+רפרנס: image1 = house_exterior  (חובה! הגינה חייבת להראות את אותו בית מאחור)
+שם הקובץ להורדה:  story_garden
+
+--- העתק מכאן ---
+Generate the BACK GARDEN of the exact same villa shown in @image1, viewed from the lawn at blue-hour dusk looking toward the rear of the house. The house must be recognisably the SAME building as @image1: same curved white stucco volume, same charcoal vertical timber-slat cladding, same two floors plus rooftop terrace with glass balustrades, same dark grey window frames, same warm 2700K interior glow and deep blue-hour sky. Photorealistic exterior architectural wide shot: infinity-edge pool with still water reflecting the warmly lit glass facade, light grey deck, outdoor lounge sofa set with a fire pit, covered patio with an outdoor dining table under the cantilevered roof, sculptural garden lighting among tropical plants and cypress trees, the glass rear facade revealing the warm living room inside. Warm underwater pool lights, garden uplights. Full-frame camera, tilt-shift lens, f/8, straight verticals, ultra sharp, high dynamic range, luxury real-estate magazine quality. No people, no text, no watermark. 16:9.
+--- עד כאן ---
+
+======================================================================
+   מה עושים כשמסיימים
+======================================================================
+
+שמור את כל 6 הקבצים בתיקייה הזו:
+C:\Users\avise\Downloads\אתר לכרמית\carmit-landing\public\story
+
+בשמות המדויקים (house_exterior, story_entry, story_kitchen,
+story_living, story_bedroom, story_garden) — מחליף את הקיימים.
+סיומת PNG או JPG, שתיהן בסדר.
+
+ואז תגיד לי "התמונות מוכנות" — אני אעבור עליהן ואשלח לך פרומפטים
+להנפשה (סרטונים) של כל המסע.
