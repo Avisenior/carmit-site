@@ -6,7 +6,7 @@ import { onAnyScroll } from '../lib/smoothScroll.js'
 //   (סקייל + עלייה קלה אל מרכז המסך), ננעלת במרכז, ואז מתפוגגת כמו ב-HERO.
 // mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה — נשאר כמו שאושר).
 // אם התוכן גבוה מהמסך — זרימה רגילה כדי שלא ייחתך.
-export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom' } = {}) {
+export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5 } = {}) {
   useEffect(() => {
     const el = innerRef.current
     const sec = sectionRef.current
@@ -35,10 +35,10 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
       const vh = window.innerHeight
       const total = r.height - vh
       const p = total > 0 ? -r.top / total : 0
-      // כניסה בזמן שהכרטיסיה מגיעה: מתחילה כשחצי מהסקשן על המסך (אחרי שהקודמת
-      // כבר נמוגה לגמרי — בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
+      // כניסה בזמן שהכרטיסיה מגיעה: מתחילה כש-enterStart מהסקשן על המסך (אחרי
+      // שהקודמת כבר נמוגה — בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
       const arrival = 1 - r.top / vh
-      const enter = clamp((arrival - 0.5) / 0.5)
+      const enter = clamp((arrival - enterStart) / (1 - enterStart))
       const exit = p < start ? 0 : clamp((p - start) / span)
       const o = Math.min(enter, 1 - exit)
       el.style.opacity = o
@@ -54,5 +54,5 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
     onScroll()
     const off = onAnyScroll(onScroll)
     return off
-  }, [sectionRef, innerRef, start, span, mode])
+  }, [sectionRef, innerRef, start, span, mode, enterStart])
 }

@@ -63,12 +63,16 @@ export default function Hero() {
     // בגלילה: הכיתוב לא זז בכלל — פשוט נמוג במקומו לאט ככל שמסך ה-Hero נעלם,
     // ונעלם לגמרי לפני שהסקשן הבא נכנס (הסקשן גבוה 180vh — מסלול מלא לאפקט)
     if (contentRef.current) contentRef.current.style.transform = ''
+    // במובייל הדהייה קצרה יותר — הסקשן קוצר ל-130vh והכרטיסיה הבאה נכנסת מיד אחריה
+    const mobile = window.matchMedia('(max-width: 767px)').matches
+    const fadeStart = mobile ? 0.08 : 0.12
+    const fadeSpan = mobile ? 0.3 : 0.48
     const onScroll = () => {
       const el = contentRef.current
       if (!el) return
       const y = window.scrollY
       const vh = window.innerHeight
-      const fade = Math.max(0, Math.min(1, 1 - (y - vh * 0.12) / (vh * 0.48)))
+      const fade = Math.max(0, Math.min(1, 1 - (y - vh * fadeStart) / (vh * fadeSpan)))
       el.style.opacity = fade
       el.style.visibility = fade <= 0.01 ? 'hidden' : 'visible'
     }
@@ -82,9 +86,10 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" ref={ref} className="relative h-[180vh]">
-      {/* וידאו רקע נצמד למסך בזמן שהסקשן נגלל — נותן מסלול לאפקט ההיעלמות */}
-      <div className="sticky top-0 h-screen overflow-hidden">
+    <section id="hero" ref={ref} className="relative h-[130vh] md:h-[180vh]">
+      {/* וידאו רקע נצמד למסך; z-[1] = ה-hero מעל הסקשן הבא, כך המעבר הוא
+          "ה-hero מתרומם וחושף" ולא וידאו כפול שנדחף מלמטה */}
+      <div className="sticky top-0 z-[1] h-screen overflow-hidden">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"

@@ -30,7 +30,8 @@ const points = [
 export default function About() {
   const ref = useRef(null)
   const innerRef = useRef(null)
-  useStickyFade(ref, innerRef)
+  // אחרי ה-hero אין כרטיסיה קודמת שצריך לחכות לה — נכנסים מיד כשהכיתוב נעלם
+  useStickyFade(ref, innerRef, { enterStart: 0.28 })
 
   useEffect(() => {
     const ctx = gsap.context(() => {
