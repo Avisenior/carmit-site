@@ -9,6 +9,16 @@ gsap.registerPlugin(ScrollTrigger)
 
 const links = [
   {
+    title: 'מחשבון זכאות מדינה',
+    desc: 'בדקו את זכאותכם לסיוע ממשלתי — המחשבון האישי שלי',
+    url: 'https://app.wisecard.co.il/zakaut/carmitskajo',
+  },
+  {
+    title: 'מחשבון משכנתא',
+    desc: 'חשבו החזר חודשי ותמהיל — המחשבון האישי שלי',
+    url: 'https://app.wisecard.co.il/calc/carmitskajo',
+  },
+  {
     title: 'השוואת ריביות משכנתא — בנק ישראל',
     desc: 'הנתונים הרשמיים של הריביות הממוצעות בכל הבנקים',
     url: 'https://www.boi.org.il/information/bank-paymnts/financial-education/campaigns/boi-equator/mortgage/',

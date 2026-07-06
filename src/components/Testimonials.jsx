@@ -12,31 +12,31 @@ const testimonials = [
     quote:
       'כרמית חסכה לנו אלפי שקלים בשנה על המחזור. ליווי מקצועי, סבלני וזמין בכל שעה. ממליצים בחום!',
     name: 'משפחת כהן',
-    role: 'מחזור משכנתא · ראשון לציון',
+    role: 'מחזור משכנתא · חיפה',
   },
   {
     quote:
       'קנינו דירה ראשונה ולא הבנו כלום במשכנתאות. כרמית הסבירה הכל בגובה העיניים והשיגה לנו ריבית שהבנק לא הסכים לתת לנו לבד.',
     name: 'דנה ויואב',
-    role: 'משכנתא ראשונה · חולון',
+    role: 'משכנתא ראשונה · כרמיאל',
   },
   {
     quote:
       'איחדנו הלוואות דרך כרמית וההחזר החודשי ירד משמעותית. סוף סוף נושמים. תודה על הכל!',
     name: 'משפחת לוי',
-    role: 'איחוד הלוואות · נס ציונה',
+    role: 'איחוד הלוואות · עכו',
   },
   {
     quote:
       'ליוותה אותנו ברכישת דירה להשקעה, בנתה תמהיל חכם והכל התנהל חלק ובשקיפות מלאה. שווה כל שקל.',
     name: 'אבי ומיכל',
-    role: 'דירה להשקעה · רחובות',
+    role: 'דירה להשקעה · נהריה',
   },
   {
     quote:
       'חששנו שלא נקבל אישור בכלל — כרמית נלחמה עלינו מול הבנקים והשיגה לנו משכנתא בתנאים מעולים.',
     name: 'משפחת פרץ',
-    role: 'רכישת דירה · לוד',
+    role: 'רכישת דירה · קרית ביאליק',
   },
 ]
 
@@ -45,14 +45,6 @@ const AUTO_MS = 3000
 const len = testimonials.length
 // שלושה עותקים — לגלילה אינסופית
 const items = [...testimonials, ...testimonials, ...testimonials]
-
-function QuoteIcon() {
-  return (
-    <svg viewBox="0 0 32 24" className="h-7 w-9 fill-brand" aria-hidden="true">
-      <path d="M0 24V14.4C0 6.4 4.8 1.2 12.4 0l1.4 3.6c-4.2 1.2-6.6 3.8-6.9 7.4H13V24H0zm19 0V14.4C19 6.4 23.8 1.2 31.4 0l1.4 3.6c-4.2 1.2-6.6 3.8-6.9 7.4H32V24H19z" transform="scale(0.9)" />
-    </svg>
-  )
-}
 
 export default function Testimonials() {
   const ref = useRef(null)
@@ -167,8 +159,7 @@ export default function Testimonials() {
                     transition: 'opacity 0.8s, transform 0.8s',
                   }}
                 >
-                  <QuoteIcon />
-                  <blockquote className="mt-4 min-h-[96px] text-base leading-relaxed text-white">
+                  <blockquote className="min-h-[96px] text-base leading-relaxed text-white">
                     {t.quote}
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RoomVideo from './RoomVideo.jsx'
@@ -57,6 +57,15 @@ const scatter = [
   { b: 17, left: 15, start: 3, w: 145, rot: 3 },
   { b: 18, left: 72, start: 94, w: 150, rot: -4 },
   { b: 19, left: 95, start: 44, w: 135, rot: 2 },
+  // סיבוב שני של הבולטים — צפיפות (מרחוק בפריסה, לא נראה כפול)
+  { b: 0, left: 55, start: 12, w: 145, rot: 2 },
+  { b: 1, left: 84, start: 26, w: 140, rot: -3 },
+  { b: 2, left: 9, start: 55, w: 150, rot: 3 },
+  { b: 3, left: 66, start: 66, w: 140, rot: -2 },
+  { b: 4, left: 27, start: 96, w: 145, rot: 2 },
+  { b: 8, left: 44, start: 86, w: 135, rot: -3 },
+  { b: 9, left: 90, start: 62, w: 140, rot: 3 },
+  { b: 12, left: 36, start: 20, w: 135, rot: -2 },
 ]
 
 export default function Banks() {
@@ -64,6 +73,12 @@ export default function Banks() {
   const innerRef = useRef(null)
   // שיתופי פעולה — בלי אפקט הזום; נשאר בדהייה כפי שאושר
   useStickyFade(ref, innerRef, { mode: 'fade' })
+
+  // בכל טעינת דף הלוגואים מתחילים בגבהים אקראיים — פיזור אחר בכל ביקור
+  const layout = useMemo(
+    () => scatter.map((s) => ({ ...s, start: Math.round(Math.random() * 100) })),
+    [],
+  )
 
   // תנועה בסגנון Wolverine: הלוגואים נסחפים למעלה תמידית,
   // גלילה למטה מאיצה אותם — גלילה למעלה הופכת את הכיוון
@@ -142,7 +157,7 @@ export default function Banks() {
       <RoomVideo src="/videos/jB_kitchen.mp4" veil="rgba(247,245,242,0.82)" />
       {/* לוגואים דהויים שקועים בצבע הדף — צפים למעלה, מגיבים לגלילה (במובייל: פחות וקטן יותר) */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        {scatter.map((s, i) => (
+        {layout.map((s, i) => (
           <div
             key={i}
             className="bank-float absolute top-0 will-change-transform"
@@ -166,13 +181,13 @@ export default function Banks() {
           כוח הבחירה שלכם
         </span>
         <h2 className="banks-title mt-4 max-w-3xl text-3xl font-black leading-tight text-ink md:text-6xl">
-          עובדת מול <span className="text-brand">כל הבנקים.</span>
+          עובדת עם <span className="text-brand">כולם.</span>
           <br />
-          נאמנה רק לכם.
+          מחויבת רק לכם.
         </h2>
         <p className="banks-title mt-6 max-w-xl text-lg leading-relaxed text-charcoal/70">
-          השוואה אמיתית בין כל ההצעות בשוק — כך משיגים את הריבית והתמהיל
-          הטובים ביותר, בלי להיות תלויים באף בנק.
+          גישה למגוון בנקים, חברות ביטוח וגופי מימון מאפשרת לי להתאים עבורכם
+          את הפתרון הנכון ביותר — ללא מחויבות לגוף פיננסי אחד.
         </p>
 
         {/* במובייל אין רשת סטטית — רק הלוגואים הצפים מספרים את הסיפור */}
