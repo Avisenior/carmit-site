@@ -49,9 +49,9 @@ export default function Navbar() {
           }`}
         >
           <nav className="flex items-center justify-between gap-3" aria-label="ניווט ראשי">
-            {/* לוגו — צד ימין; בגלולה נשאר רק הסמל */}
-            <a href="#main" className="flex items-center gap-2.5">
-              <RoofLogo className={`transition-all duration-700 ${compact ? 'h-7 w-11' : 'h-9 w-14'}`} />
+            {/* לוגו — צד ימין; בראש הדף קו הגג יושב מעל השם, בגלולה נשאר רק הסמל */}
+            <a href="#main" className={`flex gap-2.5 ${compact ? 'items-center' : 'flex-col items-start gap-0.5'}`}>
+              <RoofLogo className={`transition-all duration-700 ${compact ? 'h-7 w-11' : 'h-8 w-12 mr-1'}`} />
               <span
                 className={`overflow-hidden whitespace-nowrap text-lg font-extrabold text-white transition-all duration-500 ${
                   compact ? 'hidden w-0 lg:hidden' : 'w-auto'
