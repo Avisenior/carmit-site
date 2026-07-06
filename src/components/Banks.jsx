@@ -35,38 +35,36 @@ const banks = [
   { name: 'פריסבי מימון', logo: '/logos/freesbe.svg' },
 ]
 
-// פיזור בסגנון Wolverine — 20 לוגואים ייחודיים, צפוף ובלי חורים
-const scatter = [
-  { b: 0, left: 3, start: 8, w: 165, rot: -4 },
-  { b: 1, left: 13, start: 42, w: 150, rot: 3 },
-  { b: 2, left: 24, start: 18, w: 175, rot: -2 },
-  { b: 3, left: 35, start: 62, w: 150, rot: 4 },
-  { b: 4, left: 46, start: 5, w: 160, rot: -3 },
-  { b: 5, left: 57, start: 48, w: 155, rot: 2 },
-  { b: 6, left: 69, start: 22, w: 170, rot: -4 },
-  { b: 7, left: 81, start: 58, w: 150, rot: 3 },
-  { b: 8, left: 91, start: 14, w: 140, rot: -2 },
-  { b: 9, left: 7, start: 72, w: 145, rot: 2 },
-  { b: 10, left: 19, start: 90, w: 150, rot: -3 },
-  { b: 11, left: 62, start: 82, w: 160, rot: 4 },
-  { b: 12, left: 77, start: 36, w: 145, rot: -2 },
-  { b: 13, left: 41, start: 34, w: 140, rot: 3 },
-  { b: 14, left: 30, start: 78, w: 150, rot: -3 },
-  { b: 15, left: 51, start: 68, w: 140, rot: 2 },
-  { b: 16, left: 88, start: 80, w: 155, rot: -2 },
-  { b: 17, left: 15, start: 3, w: 145, rot: 3 },
-  { b: 18, left: 72, start: 94, w: 150, rot: -4 },
-  { b: 19, left: 95, start: 44, w: 135, rot: 2 },
-  // סיבוב שני של הבולטים — צפיפות (מרחוק בפריסה, לא נראה כפול)
-  { b: 0, left: 55, start: 12, w: 145, rot: 2 },
-  { b: 1, left: 84, start: 26, w: 140, rot: -3 },
-  { b: 2, left: 9, start: 55, w: 150, rot: 3 },
-  { b: 3, left: 66, start: 66, w: 140, rot: -2 },
-  { b: 4, left: 27, start: 96, w: 145, rot: 2 },
-  { b: 8, left: 44, start: 86, w: 135, rot: -3 },
-  { b: 9, left: 90, start: 62, w: 140, rot: 3 },
-  { b: 12, left: 36, start: 20, w: 135, rot: -2 },
-]
+// פריסת נתיבים: עמודות קבועות × שורות במרווח אחיד — אפס חפיפות מובטח
+// (כל הלוגואים נסחפים באותו קצב, אז המרווחים נשמרים לנצח).
+// אילו לוגואים באילו משבצות — מוגרל מחדש בכל טעינת דף.
+const LANES_DESKTOP = [2, 16, 30, 44, 58, 72, 86]
+const LANES_MOBILE = [4, 37, 70]
+function buildScatter() {
+  const lanes = IS_MOBILE ? LANES_MOBILE : LANES_DESKTOP
+  const rows = IS_MOBILE ? 7 : 4
+  // ערבוב פישר-ייטס של סדר הלוגואים
+  const order = banks.map((_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  const slots = []
+  let k = 0
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < lanes.length; c++) {
+      slots.push({
+        b: order[k % banks.length],
+        left: lanes[c] + (Math.random() * 5 - 2.5),
+        start: (r + (c % 2 ? 0.5 : 0)) * (100 / rows) + (Math.random() * 6 - 3),
+        w: 132 + Math.round(Math.random() * 38),
+        rot: +(Math.random() * 8 - 4).toFixed(1),
+      })
+      k++
+    }
+  }
+  return slots
+}
 
 export default function Banks() {
   const ref = useRef(null)
@@ -74,11 +72,8 @@ export default function Banks() {
   // שיתופי פעולה — בלי אפקט הזום; נשאר בדהייה כפי שאושר
   useStickyFade(ref, innerRef, { mode: 'fade' })
 
-  // בכל טעינת דף הלוגואים מתחילים בגבהים אקראיים — פיזור אחר בכל ביקור
-  const layout = useMemo(
-    () => scatter.map((s) => ({ ...s, start: Math.round(Math.random() * 100) })),
-    [],
-  )
+  // בכל טעינת דף — שיבוץ אקראי של הלוגואים במשבצות (בלי חפיפות)
+  const layout = useMemo(buildScatter, [])
 
   // תנועה בסגנון Wolverine: הלוגואים נסחפים למעלה תמידית,
   // גלילה למטה מאיצה אותם — גלילה למעלה הופכת את הכיוון

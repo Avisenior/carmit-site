@@ -29,7 +29,8 @@ const testimonials = [
 ]
 
 const GAP = 24
-const AUTO_MS = 3000
+// גלישה איטית ורכה, במרווחים קצרים — תנועה כמעט רציפה
+const AUTO_MS = 2200
 const len = testimonials.length
 // שלושה עותקים — לגלילה אינסופית
 const items = [...testimonials, ...testimonials, ...testimonials]
@@ -129,7 +130,7 @@ export default function Testimonials() {
             style={{
               gap: GAP,
               transform: `translateX(${idx * step()}px)`,
-              transition: anim ? 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+              transition: anim ? 'transform 1.7s cubic-bezier(0.3, 0, 0.2, 1)' : 'none',
             }}
             onTransitionEnd={onTransitionEnd}
           >
