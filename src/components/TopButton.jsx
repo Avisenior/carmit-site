@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { onAnyScroll, scrollToTarget } from '../lib/smoothScroll.js'
 
 // כפתור חזרה לראש הדף — מופיע אחרי גלילה של מסך, מעל כפתור הוואטסאפ
 export default function TopButton() {
@@ -6,14 +7,14 @@ export default function TopButton() {
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > window.innerHeight)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const off = onAnyScroll(onScroll)
+    return off
   }, [])
 
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => scrollToTarget(0, { duration: 1.4 })}
       aria-label="חזרה לראש הדף"
       className={`fixed bottom-24 right-6 z-[95] flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-ink/85 text-brand-light shadow-pop backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-brand ${
         show ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'

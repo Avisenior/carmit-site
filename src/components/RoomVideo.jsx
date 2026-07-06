@@ -91,9 +91,10 @@ export default function RoomVideo({ src, veil = 'rgba(26, 26, 28, 0.45)', mode =
           return
         }
         current += (target - current) * 0.16
+        // בדיקת מוכנות ישירה בכל טיק (pitfall 3 — לא סומכים על אירועים בלבד).
         // iOS נחנק מהצפת seeks: לא שולחים seek חדש לפני שהקודם נגמר,
-        // ומעדיפים fastSeek (מהיר; מדויק אצלנו כשהקידוד keyint=2)
-        if (v.readyState >= 2 && !v.seeking && Math.abs(current - v.currentTime) > 0.005) {
+        // ומעדיפים fastSeek (מהיר; מדויק אצלנו כשכל פריים keyframe)
+        if (v.readyState >= 2 && v.duration > 0 && !v.seeking && Math.abs(current - v.currentTime) > 0.005) {
           try {
             if (v.fastSeek) v.fastSeek(current)
             else v.currentTime = current

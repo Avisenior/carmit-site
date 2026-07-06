@@ -3,12 +3,21 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
+  /* בלי scroll-behavior:smooth — מתנגש עם Lenis (pitfall מהמדריך); עוגנים דרך lenis.scrollTo */
   /* רקע כהה ל-overscroll bounce ב-iOS — בלי הבזק לבן בקצוות הדף */
   background-color: #2b2b2d;
   /* עצירה יבשה בקצוות — בלי קפיץ בסוף הדף ובלי נדידה אופקית (שרשור מהמדפים) */
   overscroll-behavior: none;
   overflow-x: clip;
+}
+
+/* Lenis (מהתבנית של המדריך) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {

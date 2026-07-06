@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { onAnyScroll } from '../lib/smoothScroll.js'
 
 // תומך בפריסה תחת תת-נתיב (למשל /CARMIT)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -72,11 +73,11 @@ export default function Hero() {
       el.style.visibility = fade <= 0.01 ? 'hidden' : 'visible'
     }
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const off = onAnyScroll(onScroll)
 
     return () => {
       ctx.revert()
-      window.removeEventListener('scroll', onScroll)
+      off()
     }
   }, [])
 

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { onAnyScroll } from '../lib/smoothScroll.js'
 
 // אפקט הכרטיסיות של המסע — הכול מונע גלילה בלבד (שום דבר לא זז לבד):
 // mode="zoom" (ברירת מחדל): הכרטיסיה נכנסת מבפנים כלפי חוץ עם הגלילה
@@ -51,7 +52,7 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
       }
     }
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const off = onAnyScroll(onScroll)
+    return off
   }, [sectionRef, innerRef, start, span, mode])
 }

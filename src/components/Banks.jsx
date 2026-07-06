@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import RoomVideo from './RoomVideo.jsx'
 import useStickyFade from '../hooks/useStickyFade.js'
+import { onAnyScroll } from '../lib/smoothScroll.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -103,12 +104,12 @@ export default function Banks() {
       raf = requestAnimationFrame(tick)
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const off = onAnyScroll(onScroll)
     raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
+      off()
     }
   }, [])
 
