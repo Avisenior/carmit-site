@@ -33,13 +33,22 @@ export default function Contact() {
     return () => ctx.revert()
   }, [])
 
-  // בלי שרת — הטופס פותח וואטסאפ ישירות עם הפרטים.
-  // הערה טכנית: דפדפן לא יכול לצרף קובץ לוואטסאפ אוטומטית — לכן כשנבחר קובץ,
-  // ההודעה כוללת "מצרף קובץ" והלקוח מצרף אותו בצ'אט שנפתח.
-  const submit = (e) => {
+  // בלי שרת — הטופס פותח וואטסאפ עם הפרטים.
+  // קובץ מצורף: בטלפון — חלון השיתוף של המכשיר הוא הדרך היחידה שדפדפן יכול
+  // להעביר קובץ אמיתי לוואטסאפ (ההודעה + הקובץ נשלחים יחד). במחשב אין מנגנון
+  // כזה בכלל — נפתח וואטסאפ עם ההודעה ושורת "מצרף קובץ", והצירוף נעשה בצ'אט.
+  const submit = async (e) => {
     e.preventDefault()
     const topic = form.topic === 'אחר' && form.other.trim() ? `אחר — ${form.other.trim()}` : form.topic
     let plain = `היי כרמית! אשמח לשיחת ייעוץ.\nשם: ${form.name}\nטלפון: ${form.phone}\nנושא: ${topic}`
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: plain, title: 'פנייה לכרמית' })
+        return
+      } catch {
+        /* בוטל — ממשיכים לוואטסאפ טקסט */
+      }
+    }
     if (file) plain += `\n📎 מצרף/ת קובץ: ${file.name} (נשלח מיד כאן בצ'אט)`
     window.open(`https://wa.me/972523770476?text=${encodeURIComponent(plain)}`, '_blank', 'noopener')
   }
@@ -165,8 +174,8 @@ export default function Contact() {
             </div>
           </div>
         ) : (
-          // scale מהתחתית — הכרטיס לא מטפס עד סרגל הניווט
-          <div className="cta-fade w-full max-w-sm origin-bottom md:scale-[0.92]">{formCard}</div>
+          // scale מהתחתית — הכרטיס יושב למטה ולא מטפס עד סרגל הניווט
+          <div className="cta-fade w-full max-w-sm origin-bottom md:scale-[0.8]">{formCard}</div>
         )}
       </div>
 
