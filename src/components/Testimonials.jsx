@@ -107,7 +107,7 @@ export default function Testimonials() {
   const step = () => (cardRef.current ? cardRef.current.offsetWidth + GAP : 450)
 
   return (
-    <section id="testimonials" ref={ref} className="relative min-h-[255vh] scroll-mt-28 md:min-h-[220vh]">
+    <section id="testimonials" ref={ref} className="relative min-h-[263vh] scroll-mt-28 md:min-h-[220vh]">
       {/* פרק 4 במסע: מהסלון אל סוויטת ההורים */}
       {/* שים לב: בלי overflow-hidden על הסקשן — זה הורג sticky של הצאצאים */}
       <RoomVideo src="/videos/jD_bedroom.mp4" veil="rgba(26,26,28,0.5)" />

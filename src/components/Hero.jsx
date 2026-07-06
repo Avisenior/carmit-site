@@ -18,6 +18,7 @@ export default function Hero() {
   const ref = useRef(null)
   const contentRef = useRef(null)
   const videoRef = useRef(null)
+  const videoWrapRef = useRef(null)
 
   // iOS לפעמים חוסם autoplay (חיסכון בסוללה) — מגע ראשון מפעיל את הווידאו
   useEffect(() => {
@@ -75,6 +76,12 @@ export default function Hero() {
       const fade = Math.max(0, Math.min(1, 1 - (y - vh * fadeStart) / (vh * fadeSpan)))
       el.style.opacity = fade
       el.style.visibility = fade <= 0.01 ? 'hidden' : 'visible'
+      // מובייל: הרקע הקבוע מתמוסס מאוחר — אחרי שהכרטיסיה הבאה כבר נכנסה מעליו
+      if (mobile && videoWrapRef.current) {
+        const bg = Math.max(0, Math.min(1, 1 - (y - vh * 0.9) / (vh * 0.3)))
+        videoWrapRef.current.style.opacity = bg
+        videoWrapRef.current.style.visibility = bg <= 0.01 ? 'hidden' : 'visible'
+      }
     }
     onScroll()
     const off = onAnyScroll(onScroll)
@@ -86,10 +93,10 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" ref={ref} className="relative h-[130vh] md:h-[180vh]">
-      {/* וידאו רקע נצמד למסך; z-[1] = ה-hero מעל הסקשן הבא, כך המעבר הוא
-          "ה-hero מתרומם וחושף" ולא וידאו כפול שנדחף מלמטה */}
-      <div className="sticky top-0 z-[1] h-screen overflow-hidden">
+    <section id="hero" ref={ref} className="relative h-[110vh] md:h-[180vh]">
+      {/* מובייל: וידאו ה-hero קבוע (fixed) — לא זז בכלל, מתמוסס בשקט כשהכרטיסיה
+          הבאה כבר על המסך. דסקטופ: sticky שמתרומם. z-[1] מעל וידאו הסקשן הבא. */}
+      <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden md:sticky md:inset-auto md:top-0 md:w-full">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"

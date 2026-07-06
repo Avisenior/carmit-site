@@ -52,12 +52,12 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" ref={ref} className="relative min-h-[255vh] scroll-mt-28 md:min-h-[220vh]">
+    <section id="about" ref={ref} className="relative min-h-[263vh] scroll-mt-28 md:min-h-[220vh]">
       {/* פרק 1 במסע: ההגעה והכניסה — מהחזית אל הלובי הכפול */}
       <RoomVideo src="/videos/jA_entry.mp4" veil="rgba(26,26,28,0.5)" />
       {/* התוכן נצמד למרכז המסך ונמוג אחרי אמצע הסקשן (בדסקטופ) */}
       <div ref={innerRef} className="relative z-10 flex min-h-screen w-full items-center px-6 py-24 md:sticky md:top-0 md:py-0">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-2 lg:gap-12">
+      <div className="mx-auto grid w-full max-w-6xl -translate-y-[4vh] items-center gap-6 md:translate-y-0 lg:grid-cols-2 lg:gap-12">
         <div>
           <div className="about-fade flex items-center gap-3">
             <RoofLogo className="h-10 w-16" stroke="#F5B98C" />
