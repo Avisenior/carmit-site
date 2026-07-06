@@ -99,7 +99,7 @@ export default function Hero() {
     <section id="hero" ref={ref} className="relative h-[100vh] md:h-[180vh]">
       {/* מובייל: וידאו ה-hero קבוע (fixed) ומעל (z-1). כשוידאו המסע של הסקשן הבא
           כבר מכסה את המסך מאחוריו — חיתוך מהיר אליו, והזום אל הבית הוא המעבר. */}
-      <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden transition-opacity duration-300 md:sticky md:inset-auto md:top-0 md:w-full md:transition-none">
+      <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden transition-opacity duration-700 ease-in-out md:sticky md:inset-auto md:top-0 md:w-full md:transition-none">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
