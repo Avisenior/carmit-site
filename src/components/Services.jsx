@@ -60,7 +60,7 @@ export default function Services() {
   }, [])
 
   return (
-    <section id="services" ref={ref} className="relative min-h-[263vh] scroll-mt-28 md:min-h-[220vh]">
+    <section id="services" ref={ref} className="relative min-h-[276vh] scroll-mt-28 md:min-h-[220vh]">
       {/* פרק 3 במסע: מהמטבח אל הסלון השקוע */}
       <RoomVideo src="/videos/jC_living.mp4" veil="rgba(26,26,28,0.55)" />
       {/* התוכן נצמד למרכז המסך ונמוג אחרי אמצע הסקשן (בדסקטופ) */}

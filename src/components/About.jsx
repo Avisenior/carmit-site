@@ -30,8 +30,8 @@ const points = [
 export default function About() {
   const ref = useRef(null)
   const innerRef = useRef(null)
-  // אחרי ה-hero אין כרטיסיה קודמת שצריך לחכות לה — נכנסים מיד כשהכיתוב נעלם
-  useStickyFade(ref, innerRef, { enterStart: 0.28 })
+  // דסקטופ: כניסה מוקדמת אחרי ה-hero. מובייל: הכיתוב נכנס רק כשהזום אל הבית רץ
+  useStickyFade(ref, innerRef, { enterStart: 0.28, mobileEnterProgress: [0.04, 0.18] })
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -52,7 +52,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" ref={ref} className="relative min-h-[263vh] scroll-mt-28 md:min-h-[220vh]">
+    <section id="about" ref={ref} className="relative -mt-[55vh] min-h-[276vh] scroll-mt-28 md:mt-0 md:min-h-[220vh]">
       {/* פרק 1 במסע: ההגעה והכניסה — מהחזית אל הלובי הכפול */}
       <RoomVideo src="/videos/jA_entry.mp4" veil="rgba(26,26,28,0.5)" />
       {/* התוכן נצמד למרכז המסך ונמוג אחרי אמצע הסקשן (בדסקטופ) */}

@@ -135,7 +135,7 @@ export default function Banks() {
     <section
       id="banks"
       ref={ref}
-      className="relative min-h-[242vh] scroll-mt-28 md:min-h-[190vh]"
+      className="relative min-h-[254vh] scroll-mt-28 md:min-h-[190vh]"
     >
       {/* פרק 2 במסע: מהלובי אל המטבח — מאחורי צעיף בהיר, הלוגואים צפים מעליו */}
       {/* בלי overflow-hidden על הסקשן (הורג sticky) — החיתוך עבר לשכבת הלוגואים */}

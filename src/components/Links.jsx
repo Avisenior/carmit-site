@@ -64,7 +64,7 @@ export default function Links() {
   }, [])
 
   return (
-    <section id="links" ref={ref} className="relative min-h-[263vh] scroll-mt-28 md:min-h-[220vh]">
+    <section id="links" ref={ref} className="relative min-h-[276vh] scroll-mt-28 md:min-h-[220vh]">
       {/* פרק 5 במסע: מחדר השינה אל דלתות הגינה */}
       <RoomVideo src="/videos/jE_garden.mp4" veil="rgba(26,26,28,0.55)" />
       {/* התוכן נצמד למרכז המסך ונמוג אחרי אמצע הסקשן (בדסקטופ) */}

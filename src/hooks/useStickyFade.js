@@ -6,7 +6,7 @@ import { onAnyScroll } from '../lib/smoothScroll.js'
 //   (סקייל + עלייה קלה אל מרכז המסך), ננעלת במרכז, ואז מתפוגגת כמו ב-HERO.
 // mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה — נשאר כמו שאושר).
 // אם התוכן גבוה מהמסך — זרימה רגילה כדי שלא ייחתך.
-export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5 } = {}) {
+export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5, mobileEnterProgress = null } = {}) {
   useEffect(() => {
     const el = innerRef.current
     const sec = sectionRef.current
@@ -29,6 +29,7 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
     el.style.height = '100dvh'
     el.style.willChange = 'transform, opacity'
 
+    const isMobileEnv = window.matchMedia('(max-width: 767px)').matches
     const clamp = (v) => Math.max(0, Math.min(1, v))
     const onScroll = () => {
       const r = sec.getBoundingClientRect()
@@ -37,8 +38,13 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
       const p = total > 0 ? -r.top / total : 0
       // כניסה בזמן שהכרטיסיה מגיעה: מתחילה כש-enterStart מהסקשן על המסך (אחרי
       // שהקודמת כבר נמוגה — בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
+      // mobileEnterProgress=[start,span]: במובייל הכניסה לפי התקדמות הסקשן עצמו
+      // (למשל "מי אני" — הכיתוב נכנס רק כשהזום אל הבית כבר רץ).
       const arrival = 1 - r.top / vh
-      const enter = clamp((arrival - enterStart) / (1 - enterStart))
+      const mep = isMobileEnv && mobileEnterProgress
+      const enter = mep
+        ? clamp((p - mobileEnterProgress[0]) / mobileEnterProgress[1])
+        : clamp((arrival - enterStart) / (1 - enterStart))
       const exit = p < start ? 0 : clamp((p - start) / span)
       const o = Math.min(enter, 1 - exit)
       el.style.opacity = o
@@ -54,5 +60,5 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
     onScroll()
     const off = onAnyScroll(onScroll)
     return off
-  }, [sectionRef, innerRef, start, span, mode, enterStart])
+  }, [sectionRef, innerRef, start, span, mode, enterStart, mobileEnterProgress])
 }

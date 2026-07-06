@@ -76,11 +76,14 @@ export default function Hero() {
       const fade = Math.max(0, Math.min(1, 1 - (y - vh * fadeStart) / (vh * fadeSpan)))
       el.style.opacity = fade
       el.style.visibility = fade <= 0.01 ? 'hidden' : 'visible'
-      // מובייל: הרקע הקבוע מתמוסס מאוחר — אחרי שהכרטיסיה הבאה כבר נכנסה מעליו
+      // מובייל: ברגע שוידאו המסע של "מי אני" מכסה את המסך מאחור — חיתוך מהיר
+      // אליו (בלי וילון), והזום אל הבית ממשיך את הסיפור
       if (mobile && videoWrapRef.current) {
-        const bg = Math.max(0, Math.min(1, 1 - (y - vh * 0.9) / (vh * 0.3)))
-        videoWrapRef.current.style.opacity = bg
-        videoWrapRef.current.style.visibility = bg <= 0.01 ? 'hidden' : 'visible'
+        const about = document.getElementById('about')
+        const covered = about && about.getBoundingClientRect().top <= 2
+        const w = videoWrapRef.current
+        w.style.opacity = covered ? '0' : '1'
+        w.style.pointerEvents = 'none'
       }
     }
     onScroll()
@@ -93,10 +96,10 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="hero" ref={ref} className="relative h-[110vh] md:h-[180vh]">
-      {/* מובייל: וידאו ה-hero קבוע (fixed) — לא זז בכלל, מתמוסס בשקט כשהכרטיסיה
-          הבאה כבר על המסך. דסקטופ: sticky שמתרומם. z-[1] מעל וידאו הסקשן הבא. */}
-      <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden md:sticky md:inset-auto md:top-0 md:w-full">
+    <section id="hero" ref={ref} className="relative h-[100vh] md:h-[180vh]">
+      {/* מובייל: וידאו ה-hero קבוע (fixed) ומעל (z-1). כשוידאו המסע של הסקשן הבא
+          כבר מכסה את המסך מאחוריו — חיתוך מהיר אליו, והזום אל הבית הוא המעבר. */}
+      <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden transition-opacity duration-300 md:sticky md:inset-auto md:top-0 md:w-full md:transition-none">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
