@@ -8,9 +8,21 @@ gsap.registerPlugin(ScrollTrigger)
 
 const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
 
+// נושאי הפנייה — תואמים לששת השירותים באתר
+const TOPICS = [
+  'משכנתא לרכישת דירה',
+  'בנייה עצמית / מושבים / קיבוצים',
+  'מחזור משכנתא',
+  'איחוד הלוואות ותכנון פיננסי',
+  'הלוואות גישור (בלון)',
+  'משכנתא לגיל השלישי',
+  'אחר',
+]
+
 export default function Contact() {
   const ref = useRef(null)
-  const [form, setForm] = useState({ name: '', phone: '', topic: 'רכישת דירה', other: '' })
+  const [form, setForm] = useState({ name: '', phone: '', topic: TOPICS[0], other: '' })
+  const [topicOpen, setTopicOpen] = useState(false)
   // במובייל הטופס נפתח כחלון בלחיצה — לא מכסה את הגינה
   const [openForm, setOpenForm] = useState(false)
 
@@ -84,18 +96,39 @@ export default function Contact() {
           placeholder="טלפון"
           aria-label="טלפון"
         />
-        <select
-          value={form.topic}
-          onChange={(e) => setForm({ ...form, topic: e.target.value })}
-          className="mt-2.5 w-full rounded-xl border border-white/25 bg-white/15 px-4 py-2 text-[16px] md:py-2.5 md:text-sm text-white outline-none transition-colors focus:border-brand [&>option]:text-ink"
-          aria-label="במה אוכל לעזור?"
-        >
-          <option>רכישת דירה</option>
-          <option>מחזור משכנתא</option>
-          <option>איחוד הלוואות</option>
-          <option>ליווי משקיעים</option>
-          <option>אחר</option>
-        </select>
+        {/* תפריט נושאים מותאם (כהה) — לא ה-select הלבן של המכשיר */}
+        <div className="relative mt-2.5">
+          <button
+            type="button"
+            onClick={() => setTopicOpen((o) => !o)}
+            className="flex w-full items-center justify-between rounded-xl border border-white/25 bg-white/15 px-4 py-2 text-[16px] text-white outline-none transition-colors focus:border-brand md:py-2.5 md:text-sm"
+            aria-haspopup="listbox"
+            aria-expanded={topicOpen}
+          >
+            <span>{form.topic}</span>
+            <svg viewBox="0 0 24 24" className={`h-4 w-4 shrink-0 transition-transform ${topicOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          {topicOpen && (
+            <ul
+              className="absolute z-10 mt-1.5 max-h-60 w-full overflow-auto rounded-xl border border-white/15 bg-ink/95 p-1 shadow-pop backdrop-blur-xl"
+              role="listbox"
+            >
+              {TOPICS.map((t) => (
+                <li key={t} role="option" aria-selected={form.topic === t}>
+                  <button
+                    type="button"
+                    onClick={() => { setForm({ ...form, topic: t }); setTopicOpen(false) }}
+                    className={`block w-full rounded-lg px-3 py-2 text-right text-[15px] transition-colors ${
+                      form.topic === t ? 'bg-brand font-bold text-white' : 'text-white/85 hover:bg-white/10'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         {/* "אחר" מפעיל תיבת הקלדה חופשית — המקום שמור מראש, הכרטיס לא משנה גודל */}
         <input
           type="text"
