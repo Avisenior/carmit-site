@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 // מנוע הגלילה של המדריך (BERRY CRUNCH / pitfalls.md):
-// Lenis מחליק את גלגלת העכבר — אבל רק בדסקטופ. במובייל גלילה native טהורה
+// Lenis מחליק את גלגלת העכבר - אבל רק בדסקטופ. במובייל גלילה native טהורה
 // (Lenis גרם לקפיצת "קפיץ" בקצה הדף), עם shim שמפנה ל-scroll הרגיל.
 const IS_TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
 
@@ -30,9 +30,9 @@ if (IS_TOUCH || typeof window === 'undefined') {
 
 if (typeof window !== 'undefined') window.__lenis = lenis
 
-// עוגנים (#about וכו') דרך Lenis — ה-CSS smooth הוסר כי הוא מתנגש איתו.
+// עוגנים (#about וכו') דרך Lenis - ה-CSS smooth הוסר כי הוא מתנגש איתו.
 // האצלה גלובלית אחת מכסה את התפריט, הפוטר, האינדיקטור וכל כפתור עוגן.
-// חשוב: במערכת הכרטיסיות התוכן מלא רק בתוך אזור ההחזקה של הסקשן —
+// חשוב: במערכת הכרטיסיות התוכן מלא רק בתוך אזור ההחזקה של הסקשן -
 // לכן נוחתים ב-18% מהתקדמות הסקשן (הכרטיסיה נעולה במרכז), לא בראשו.
 if (typeof document !== 'undefined') {
   document.addEventListener('click', (e) => {
@@ -53,7 +53,7 @@ if (typeof document !== 'undefined') {
   })
 }
 
-// מנוי גלילה כפול — window וגם Lenis (pitfall 4: אחד לבד מפספס עדכונים).
+// מנוי גלילה כפול - window וגם Lenis (pitfall 4: אחד לבד מפספס עדכונים).
 // מחזיר פונקציית ניקוי.
 export function onAnyScroll(cb) {
   window.addEventListener('scroll', cb, { passive: true })
@@ -64,7 +64,7 @@ export function onAnyScroll(cb) {
   }
 }
 
-// גלילה יזומה (עוגנים / חזרה-למעלה) — דרך Lenis כשהוא פעיל
+// גלילה יזומה (עוגנים / חזרה-למעלה) - דרך Lenis כשהוא פעיל
 export function scrollToTarget(target, opts = {}) {
   lenis.scrollTo(target, { duration: 1.2, ...opts })
 }

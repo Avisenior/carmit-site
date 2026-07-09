@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 
 // מסך טעינה ממותג: קו הגג של כרמית משרטט את עצמו בכתום,
-// השם עולה אות-אות, מונה אחוזים עדין — ואז המסך נפתח כווילון כלפי מעלה.
+// השם עולה אות-אות, מונה אחוזים עדין - ואז המסך נפתח כווילון כלפי מעלה.
 export default function Loader() {
   const [gone, setGone] = useState(false)
   const ref = useRef(null)
@@ -21,7 +21,7 @@ export default function Loader() {
           { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', delay: 0.25 + i * 0.3 },
         )
       })
-      // השם — אות אחר אות
+      // השם - אות אחר אות
       gsap.fromTo(
         '.loader-letter',
         { y: 24, opacity: 0 },
@@ -83,7 +83,7 @@ export default function Loader() {
       aria-label="האתר נטען"
       role="status"
     >
-      {/* קו הגג — משורטט חי */}
+      {/* קו הגג - משורטט חי */}
       <svg viewBox="0 0 120 60" fill="none" className="h-20 w-32 md:h-24 md:w-40" aria-hidden="true">
         <path className="loader-path" d="M8 52 L58 14 L86 34" stroke="#E8813C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
         <path className="loader-path" d="M64 26 L88 10 L114 28" stroke="#E8813C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />

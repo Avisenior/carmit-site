@@ -4,16 +4,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// "חלון" למסע בבית — תבנית sticky (fixed+clip-path שבור ב-iOS/מובייל!):
+// "חלון" למסע בבית - תבנית sticky (fixed+clip-path שבור ב-iOS/מובייל!):
 // העטיפה עצמה sticky בזרימה רגילה (margin-bottom שלילי מאפס את הגובה),
 // והווידאו absolute בתוכה. אסור overflow:hidden על הסקשן.
 // mode="scrub": הגלילה מזיזה את הזמן (top 15% → bottom 85%, seam-hold בתפרים).
 // mode="play": הקליפ מתנגן בלופ כשהוא על המסך.
 const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
-// תומך בפריסה תחת תת-נתיב (למשל /CARMIT) — הנתיבים נבנים לפי ה-base של Vite
+// תומך בפריסה תחת תת-נתיב (למשל /CARMIT) - הנתיבים נבנים לפי ה-base של Vite
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 
-// iOS לא טוען דאטה של וידאו בלי מחוות משתמש (מתעלם מ-preload) —
+// iOS לא טוען דאטה של וידאו בלי מחוות משתמש (מתעלם מ-preload) -
 // במגע הראשון על הדף: play+pause שקט לכל סרטוני הסקראב משחרר את הטעינה
 const unlockQueue = new Set()
 let unlockBound = false
@@ -36,7 +36,7 @@ export default function RoomVideo({ src, veil = 'rgba(26, 26, 28, 0.45)', mode =
   const wrapRef = useRef(null)
   const videoRef = useRef(null)
   const fullSrc = BASE + src
-  // במובייל — גרסה אנכית 9:16 קלה, לסקראב חלק ופריים מלא
+  // במובייל - גרסה אנכית 9:16 קלה, לסקראב חלק ופריים מלא
   const mobileSrc = fullSrc.replace('.mp4', '_m.mp4')
 
   useEffect(() => {
@@ -91,7 +91,7 @@ export default function RoomVideo({ src, veil = 'rgba(26, 26, 28, 0.45)', mode =
           return
         }
         current += (target - current) * 0.16
-        // בדיקת מוכנות ישירה בכל טיק (pitfall 3 — לא סומכים על אירועים בלבד).
+        // בדיקת מוכנות ישירה בכל טיק (pitfall 3 - לא סומכים על אירועים בלבד).
         // iOS נחנק מהצפת seeks: לא שולחים seek חדש לפני שהקודם נגמר,
         // ומעדיפים fastSeek (מהיר; מדויק אצלנו כשכל פריים keyframe)
         if (v.readyState >= 2 && v.duration > 0 && !v.seeking && Math.abs(current - v.currentTime) > 0.005) {

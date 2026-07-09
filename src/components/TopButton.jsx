@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { onAnyScroll, scrollToTarget } from '../lib/smoothScroll.js'
 
-// כפתור חזרה לראש הדף — מופיע אחרי גלילה של מסך, מעל כפתור הוואטסאפ
+// כפתור חזרה לראש הדף - מופיע אחרי גלילה של מסך, מעל כפתור הוואטסאפ
 export default function TopButton() {
   const [show, setShow] = useState(false)
 

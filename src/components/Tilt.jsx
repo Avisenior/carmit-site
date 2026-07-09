@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-// חלון זכוכית שמגיב לעכבר — הטיה תלת-ממדית עדינה לכיוון הסמן
+// חלון זכוכית שמגיב לעכבר - הטיה תלת-ממדית עדינה לכיוון הסמן
 export default function Tilt({ as: Tag = 'div', max = 7, className = '', children, ...rest }) {
   const ref = useRef(null)
 

@@ -1,18 +1,18 @@
 import { useEffect } from 'react'
 import { onAnyScroll } from '../lib/smoothScroll.js'
 
-// אפקט הכרטיסיות של המסע — הכול מונע גלילה בלבד (שום דבר לא זז לבד):
+// אפקט הכרטיסיות של המסע - הכול מונע גלילה בלבד (שום דבר לא זז לבד):
 // mode="zoom" (ברירת מחדל): הכרטיסיה נכנסת מבפנים כלפי חוץ עם הגלילה
 //   (סקייל + עלייה קלה אל מרכז המסך), ננעלת במרכז, ואז מתפוגגת כמו ב-HERO.
-// mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה — נשאר כמו שאושר).
-// אם התוכן גבוה מהמסך — זרימה רגילה כדי שלא ייחתך.
+// mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה - נשאר כמו שאושר).
+// אם התוכן גבוה מהמסך - זרימה רגילה כדי שלא ייחתך.
 export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5, mobileEnterProgress = null } = {}) {
   useEffect(() => {
     const el = innerRef.current
     const sec = sectionRef.current
     if (!el || !sec) return
 
-    // האם התוכן גולש מקופסת המסך של עצמו? (השוואה ל-innerHeight נשברת ב-iOS —
+    // האם התוכן גולש מקופסת המסך של עצמו? (השוואה ל-innerHeight נשברת ב-iOS -
     // סרגל הכתובות מקטין אותו מתחת ל-100vh והאפקט היה מכבה את עצמו במכשיר אמיתי)
     const fits = el.scrollHeight <= el.clientHeight + 8
     if (!fits) {
@@ -37,9 +37,9 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
       const total = r.height - vh
       const p = total > 0 ? -r.top / total : 0
       // כניסה בזמן שהכרטיסיה מגיעה: מתחילה כש-enterStart מהסקשן על המסך (אחרי
-      // שהקודמת כבר נמוגה — בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
+      // שהקודמת כבר נמוגה - בלי חפיפת כיתובים), מסתיימת כשהוא ממלא אותו.
       // mobileEnterProgress=[start,span]: במובייל הכניסה לפי התקדמות הסקשן עצמו
-      // (למשל "מי אני" — הכיתוב נכנס רק כשהזום אל הבית כבר רץ).
+      // (למשל "מי אני" - הכיתוב נכנס רק כשהזום אל הבית כבר רץ).
       const arrival = 1 - r.top / vh
       const mep = isMobileEnv && mobileEnterProgress
       const enter = mep

@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger)
 const stats = [
   { value: 250, prefix: '', suffix: '+', label: 'משפחות שכבר ליוויתי', isPlaceholder: true },
   { value: 40, prefix: '₪', suffix: ' מיליון+', label: 'סך החיסכון שהושג ללקוחות', isPlaceholder: true },
-  { value: 7, prefix: '', suffix: '', label: 'בנקים — מול כל המערכת הבנקאית', isPlaceholder: false },
-  { value: 100, prefix: '', suffix: '%', label: 'עצמאית ובלתי תלויה — נאמנה רק לכם', isPlaceholder: false },
+  { value: 7, prefix: '', suffix: '', label: 'בנקים - מול כל המערכת הבנקאית', isPlaceholder: false },
+  { value: 100, prefix: '', suffix: '%', label: 'עצמאית ובלתי תלויה - נאמנה רק לכם', isPlaceholder: false },
 ]
 
 export default function TrustBar() {

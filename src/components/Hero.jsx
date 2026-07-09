@@ -10,7 +10,7 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const miniStats = [
   { value: 250, prefix: '', suffix: '+', label: 'משפחות שכבר ליוויתי' },
   { value: 40, prefix: '₪', suffix: ' מיליון+', label: 'סך החיסכון שהושג ללקוחות' },
-  { value: 7, prefix: '', suffix: '', label: 'בנקים — מול כל המערכת הבנקאית' },
+  { value: 7, prefix: '', suffix: '', label: 'בנקים - מול כל המערכת הבנקאית' },
   { value: 100, prefix: '', suffix: '%', label: 'עצמאית ובלתי תלויה' },
 ]
 
@@ -20,7 +20,7 @@ export default function Hero() {
   const videoRef = useRef(null)
   const videoWrapRef = useRef(null)
 
-  // iOS לפעמים חוסם autoplay (חיסכון בסוללה) — מגע ראשון מפעיל את הווידאו
+  // iOS לפעמים חוסם autoplay (חיסכון בסוללה) - מגע ראשון מפעיל את הווידאו
   useEffect(() => {
     const kick = () => {
       const v = videoRef.current
@@ -45,7 +45,7 @@ export default function Hero() {
           delay: 0.3,
         },
       )
-      // המספרים "נטענים" — ספירה חיה מ-0 לערך
+      // המספרים "נטענים" - ספירה חיה מ-0 לערך
       gsap.utils.toArray('.hero-stat-num').forEach((el) => {
         const target = Number(el.dataset.value)
         const obj = { n: 0 }
@@ -53,7 +53,7 @@ export default function Hero() {
           n: target,
           duration: 1.8,
           ease: 'power2.out',
-          delay: 3.6, // אחרי שהלואדר יורד — כך רואים את הטעינה החיה בכל כניסה לאתר
+          delay: 3.6, // אחרי שהלואדר יורד - כך רואים את הטעינה החיה בכל כניסה לאתר
           onUpdate: () => {
             el.textContent = Math.round(obj.n).toLocaleString('he-IL')
           },
@@ -61,10 +61,10 @@ export default function Hero() {
       })
     }, ref)
 
-    // בגלילה: הכיתוב לא זז בכלל — פשוט נמוג במקומו לאט ככל שמסך ה-Hero נעלם,
-    // ונעלם לגמרי לפני שהסקשן הבא נכנס (הסקשן גבוה 180vh — מסלול מלא לאפקט)
+    // בגלילה: הכיתוב לא זז בכלל - פשוט נמוג במקומו לאט ככל שמסך ה-Hero נעלם,
+    // ונעלם לגמרי לפני שהסקשן הבא נכנס (הסקשן גבוה 180vh - מסלול מלא לאפקט)
     if (contentRef.current) contentRef.current.style.transform = ''
-    // במובייל הדהייה קצרה יותר — הסקשן קוצר ל-130vh והכרטיסיה הבאה נכנסת מיד אחריה
+    // במובייל הדהייה קצרה יותר - הסקשן קוצר ל-130vh והכרטיסיה הבאה נכנסת מיד אחריה
     const mobile = window.matchMedia('(max-width: 767px)').matches
     const fadeStart = mobile ? 0.08 : 0.12
     const fadeSpan = mobile ? 0.3 : 0.48
@@ -76,7 +76,7 @@ export default function Hero() {
       const fade = Math.max(0, Math.min(1, 1 - (y - vh * fadeStart) / (vh * fadeSpan)))
       el.style.opacity = fade
       el.style.visibility = fade <= 0.01 ? 'hidden' : 'visible'
-      // מובייל: ברגע שוידאו המסע של "מי אני" מכסה את המסך מאחור — חיתוך מהיר
+      // מובייל: ברגע שוידאו המסע של "מי אני" מכסה את המסך מאחור - חיתוך מהיר
       // אליו (בלי וילון), והזום אל הבית ממשיך את הסיפור
       if (mobile && videoWrapRef.current) {
         const about = document.getElementById('about')
@@ -98,7 +98,7 @@ export default function Hero() {
   return (
     <section id="hero" ref={ref} className="relative h-[100vh] md:h-[180vh]">
       {/* מובייל: וידאו ה-hero קבוע (fixed) ומעל (z-1). כשוידאו המסע של הסקשן הבא
-          כבר מכסה את המסך מאחוריו — חיתוך מהיר אליו, והזום אל הבית הוא המעבר. */}
+          כבר מכסה את המסך מאחוריו - חיתוך מהיר אליו, והזום אל הבית הוא המעבר. */}
       <div ref={videoWrapRef} className="fixed inset-0 z-[1] h-screen overflow-hidden transition-opacity duration-700 ease-in-out md:sticky md:inset-auto md:top-0 md:w-full md:transition-none">
         <video
           ref={videoRef}
@@ -117,12 +117,12 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/30" />
       </div>
 
-      {/* התוכן קבוע למסך — עולה עד אמצע ונמוג בהמשך הגלילה */}
+      {/* התוכן קבוע למסך - עולה עד אמצע ונמוג בהמשך הגלילה */}
       <div
         ref={contentRef}
         className="fixed inset-0 z-10 flex flex-col justify-between px-6 pb-44 pt-24 md:px-14 md:pb-24 md:pt-36"
       >
-        {/* בלוק הכותרת — מיושר לימין, לא באמצע */}
+        {/* בלוק הכותרת - מיושר לימין, לא באמצע */}
         <div className="max-w-3xl">
           <p className="hero-stagger mb-5 inline-block rounded-full bg-brand/90 px-5 py-1.5 text-sm font-bold tracking-wide text-white">
             משנה מסלול · בונה עתיד
@@ -136,8 +136,8 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero-stagger mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-            ייעוץ משכנתאות אישי, עצמאי ובלתי תלוי — מתכננת עבורכם את המשכנתא
-            המשתלמת ביותר מול כל הבנקים.
+            במקום לרוץ בין בנקים ומסמכים - תנו למי שניהלה את המערכת מבפנים
+            להשיג לכם את המשכנתא המשתלמת ביותר.
           </p>
           <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -154,10 +154,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* שורה תחתונה: משפט תומך בימין, 4 סטטיסטיקות נטענות בשמאל — כתוביות על המסך */}
+        {/* שורה תחתונה: משפט תומך בימין, 4 סטטיסטיקות נטענות בשמאל - כתוביות על המסך */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <p className="hero-stagger max-w-sm text-sm leading-relaxed text-white/70">
-            מלווה אתכם צעד-צעד — מהחלום, דרך המשא ומתן מול הבנקים, ועד המפתח ביד.
+            מלווה אתכם צעד-צעד - מהחלום, דרך המשא ומתן מול הבנקים, ועד המפתח ביד.
           </p>
           <div className="hero-stagger grid grid-cols-2 gap-4 md:flex md:flex-wrap md:items-start md:gap-10">
             {miniStats.map((s) => (

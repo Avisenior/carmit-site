@@ -1,4 +1,4 @@
-// קו הגג מכרטיס הביקור של כרמית — הלוגו המזוהה שלה
+// קו הגג מכרטיס הביקור של כרמית - הלוגו המזוהה שלה
 export default function RoofLogo({ className = 'w-16 h-10', stroke = '#E8813C' }) {
   return (
     <svg

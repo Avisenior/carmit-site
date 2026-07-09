@@ -9,7 +9,7 @@ const nav = [
   { href: '#contact', label: 'צור קשר' },
 ]
 
-// פוטר קומפקטי — שורה אחת של מותג + ניווט + קשר, בלי גוש אפור גבוה
+// פוטר קומפקטי - שורה אחת של מותג + ניווט + קשר, בלי גוש אפור גבוה
 export default function Footer() {
   return (
     <footer className="rounded-t-[2.5rem] bg-ink px-6 py-8 text-white">
@@ -50,7 +50,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-5 max-w-6xl border-t border-white/10 pt-4 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} כרמית סקג'יו — ייעוץ משכנתאות · אין באמור ייעוץ פיננסי מחייב
+        © {new Date().getFullYear()} כרמית סקג'יו - ייעוץ משכנתאות · אין באמור ייעוץ פיננסי מחייב
         <span className="mx-2">·</span>
         <a href="/accessibility.html" className="underline transition-colors hover:text-brand-light">הצהרת נגישות</a>
         <span className="mx-2">·</span>

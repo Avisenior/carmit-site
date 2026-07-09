@@ -54,7 +54,7 @@ export default function AccessibilityWidget() {
 
   return (
     <>
-      {/* כפתור נגישות צף — צד שמאל למטה */}
+      {/* כפתור נגישות צף - צד שמאל למטה */}
       <button
         onClick={() => setOpen(!open)}
         aria-label="פתיחת תפריט נגישות"

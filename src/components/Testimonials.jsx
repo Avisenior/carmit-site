@@ -6,33 +6,33 @@ import useStickyFade from '../hooks/useStickyFade.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// המלצות אמיתיות של לקוחות — תמצות ממכתבי התודה המקוריים
+// המלצות אמיתיות של לקוחות - תמצות ממכתבי התודה המקוריים
 const testimonials = [
   {
     quote:
-      'ליווי מסור, סבלני ובשקיפות מלאה — מהיום הראשון ועד לסיום המוצלח. גם ברגעים המורכבים ידענו שיש על מי לסמוך. הפכת תהליך שלם לנעים, ברור ומדויק. ממליצות בחום רב!',
+      'ליווי מסור, סבלני ובשקיפות מלאה - מהיום הראשון ועד לסיום המוצלח. גם ברגעים המורכבים ידענו שיש על מי לסמוך. הפכת תהליך שלם לנעים, ברור ומדויק. ממליצות בחום רב!',
     name: 'רותי ובת אל רוזנצוויג',
     role: 'ליווי משכנתא מלא · נהריה',
   },
   {
     quote:
-      'לקחת על עצמך את כל המורכבות, בדקת לעומק מול מספר בנקים והובלת אותנו לבחירה הנכונה. החשיבה החדה והדייקנות שלך חסכו לנו כסף משמעותי — ולא פחות חשוב, קיבלנו שקט וביטחון.',
+      'לקחת על עצמך את כל המורכבות, בדקת לעומק מול מספר בנקים והובלת אותנו לבחירה הנכונה. החשיבה החדה והדייקנות שלך חסכו לנו כסף משמעותי - ולא פחות חשוב, קיבלנו שקט וביטחון.',
     name: 'עואר, אבנר וזוהר',
     role: 'בחירת מסלול משכנתא · כרמיאל',
   },
   {
     quote:
-      'התמיכה והידע שהענקת היו בלתי נדלים — הפכת תהליך מורכב למובן וברור. הסבלנות, ההתחשבות והדאגה לכל אורך הדרך נתנו לנו ביטחון בכל החלטה. תודה רבה על הכל!',
+      'התמיכה והידע שהענקת היו בלתי נדלים - הפכת תהליך מורכב למובן וברור. הסבלנות, ההתחשבות והדאגה לכל אורך הדרך נתנו לנו ביטחון בכל החלטה. תודה רבה על הכל!',
     name: 'משפחת סיפדו',
     role: 'תהליך קבלת משכנתא · קריית ביאליק',
   },
 ]
 
 const GAP = 24
-// גלישה איטית ורכה, במרווחים קצרים — תנועה כמעט רציפה
+// גלישה איטית ורכה, במרווחים קצרים - תנועה כמעט רציפה
 const AUTO_MS = 2200
 const len = testimonials.length
-// שלושה עותקים — לגלילה אינסופית
+// שלושה עותקים - לגלילה אינסופית
 const items = [...testimonials, ...testimonials, ...testimonials]
 
 export default function Testimonials() {
@@ -53,7 +53,7 @@ export default function Testimonials() {
     return () => clearInterval(t)
   }, [])
 
-  // גלילה אינסופית — קפיצה שקטה חזרה לעותק האמצעי בקצוות
+  // גלילה אינסופית - קפיצה שקטה חזרה לעותק האמצעי בקצוות
   const onTransitionEnd = () => {
     if (idx >= 2 * len) {
       setAnim(false)
@@ -90,7 +90,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" ref={ref} className="relative min-h-[276vh] scroll-mt-28 md:min-h-[220vh]">
       {/* פרק 4 במסע: מהסלון אל סוויטת ההורים */}
-      {/* שים לב: בלי overflow-hidden על הסקשן — זה הורג sticky של הצאצאים */}
+      {/* שים לב: בלי overflow-hidden על הסקשן - זה הורג sticky של הצאצאים */}
       <RoomVideo src="/videos/jD_bedroom.mp4" veil="rgba(26,26,28,0.5)" />
       <div ref={innerRef} className="relative z-10 flex min-h-screen w-full flex-col justify-center py-24 md:sticky md:top-0 md:py-0">
       <div className="relative z-10 mx-auto max-w-6xl px-6">
@@ -117,7 +117,7 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* קרוסלה — רוחב מלא */}
+      {/* קרוסלה - רוחב מלא */}
       <div
         className="tst-fade relative z-10 mt-12"
         onMouseEnter={() => (hover.current = true)}

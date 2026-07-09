@@ -10,36 +10,36 @@ gsap.registerPlugin(ScrollTrigger)
 const links = [
   {
     title: 'מחשבון זכאות מדינה',
-    desc: 'בדקו את זכאותכם לסיוע ממשלתי — המחשבון האישי שלי',
+    desc: 'בדקו את זכאותכם לסיוע ממשלתי - המחשבון האישי שלי',
     url: 'https://app.wisecard.co.il/zakaut/carmitskajo',
   },
   {
     title: 'מחשבון משכנתא',
-    desc: 'חשבו החזר חודשי ותמהיל — המחשבון האישי שלי',
+    desc: 'חשבו החזר חודשי ותמהיל - המחשבון האישי שלי',
     url: 'https://app.wisecard.co.il/calc/carmitskajo',
   },
   {
-    title: 'השוואת ריביות משכנתא — בנק ישראל',
+    title: 'השוואת ריביות משכנתא - בנק ישראל',
     desc: 'הנתונים הרשמיים של הריביות הממוצעות בכל הבנקים',
     url: 'https://www.boi.org.il/information/bank-paymnts/financial-education/campaigns/boi-equator/mortgage/',
   },
   {
-    title: 'מחשבון מס רכישה — רשות המיסים',
+    title: 'מחשבון מס רכישה - רשות המיסים',
     desc: 'בדקו כמה מס רכישה תשלמו על הדירה',
     url: 'https://www.gov.il/he/service/purchase-tax-calculator',
   },
   {
-    title: 'נסח טאבו — רשות מקרקעי ישראל',
+    title: 'נסח טאבו - רשות מקרקעי ישראל',
     desc: 'הזמנת נסח רישום מקרקעין אונליין',
     url: 'https://www.gov.il/he/service/land_registration_extract',
   },
   {
     title: 'בדיקת זכאות לסיוע בדיור',
-    desc: 'משרד הבינוי והשיכון — תוכניות סיוע וזכאות',
+    desc: 'משרד הבינוי והשיכון - תוכניות סיוע וזכאות',
     url: 'https://www.gov.il/he/departments/ministry_of_construction_and_housing',
   },
   {
-    title: 'מדד המחירים לצרכן — הלמ"ס',
+    title: 'מדד המחירים לצרכן - הלמ"ס',
     desc: 'המדד שמשפיע על המסלולים הצמודים שלכם',
     url: 'https://www.cbs.gov.il/he/subjects/Pages/%D7%9E%D7%93%D7%93-%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D-%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F.aspx',
   },

@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
 
-// נושאי הפנייה — תואמים לששת השירותים באתר
+// נושאי הפנייה - תואמים לששת השירותים באתר
 const TOPICS = [
   'משכנתא לרכישת דירה',
   'בנייה עצמית / מושבים / קיבוצים',
@@ -23,7 +23,7 @@ export default function Contact() {
   const ref = useRef(null)
   const [form, setForm] = useState({ name: '', phone: '', topic: TOPICS[0], other: '' })
   const [topicOpen, setTopicOpen] = useState(false)
-  // במובייל הטופס נפתח כחלון בלחיצה — לא מכסה את הגינה
+  // במובייל הטופס נפתח כחלון בלחיצה - לא מכסה את הגינה
   const [openForm, setOpenForm] = useState(false)
 
   useEffect(() => {
@@ -44,10 +44,10 @@ export default function Contact() {
     return () => ctx.revert()
   }, [])
 
-  // בלי שרת — הטופס פותח וואטסאפ ישירות עם הפרטים
+  // בלי שרת - הטופס פותח וואטסאפ ישירות עם הפרטים
   const submit = (e) => {
     e.preventDefault()
-    const topic = form.topic === 'אחר' && form.other.trim() ? `אחר — ${form.other.trim()}` : form.topic
+    const topic = form.topic === 'אחר' && form.other.trim() ? `אחר - ${form.other.trim()}` : form.topic
     const plain = `היי כרמית! אשמח לשיחת ייעוץ.\nשם: ${form.name}\nטלפון: ${form.phone}\nנושא: ${topic}`
     window.open(`https://wa.me/972523770476?text=${encodeURIComponent(plain)}`, '_blank', 'noopener')
   }
@@ -73,7 +73,7 @@ export default function Contact() {
         )}
       </div>
       <p className="mt-1.5 text-[12px] leading-relaxed text-white/70 md:mt-2 md:text-sm">
-        השאירו פרטים ואחזור אליכם — ללא עלות וללא התחייבות.
+        השאירו פרטים ואחזור אליכם - ללא עלות וללא התחייבות.
       </p>
 
       <form onSubmit={submit} className="mt-3 md:mt-4">
@@ -96,7 +96,7 @@ export default function Contact() {
           placeholder="טלפון"
           aria-label="טלפון"
         />
-        {/* תפריט נושאים מותאם (כהה) — לא ה-select הלבן של המכשיר */}
+        {/* תפריט נושאים מותאם (כהה) - לא ה-select הלבן של המכשיר */}
         <div className="relative mt-2.5">
           <button
             type="button"
@@ -129,7 +129,7 @@ export default function Contact() {
             </ul>
           )}
         </div>
-        {/* "אחר" מפעיל תיבת הקלדה חופשית — המקום שמור מראש, הכרטיס לא משנה גודל */}
+        {/* "אחר" מפעיל תיבת הקלדה חופשית - המקום שמור מראש, הכרטיס לא משנה גודל */}
         <input
           type="text"
           required={form.topic === 'אחר'}
@@ -139,7 +139,7 @@ export default function Contact() {
           className={`mt-2.5 w-full rounded-xl border bg-white/15 px-4 py-2 text-[16px] text-white outline-none transition-all placeholder:text-white/40 focus:border-brand md:py-2.5 md:text-sm ${
             form.topic === 'אחר' ? 'border-brand/50 opacity-100' : 'pointer-events-none border-white/10 opacity-30'
           }`}
-          placeholder={form.topic === 'אחר' ? 'ספרו לי בקצרה במה מדובר...' : 'לבחירת "אחר" — פירוט חופשי'}
+          placeholder={form.topic === 'אחר' ? 'ספרו לי בקצרה במה מדובר...' : 'לבחירת "אחר" - פירוט חופשי'}
           aria-label="פירוט הנושא"
         />
         <button type="submit" className="btn-primary mt-3 w-full !py-2.5 !text-sm md:mt-4 md:!py-3 md:!text-base">
@@ -156,17 +156,17 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref} className="relative min-h-screen scroll-mt-28">
-      {/* פרק אחרון: הגינה בלילה — מתנגנת חיה בלופ */}
+      {/* פרק אחרון: הגינה בלילה - מתנגנת חיה בלופ */}
       <RoomVideo src="/videos/jF_garden_loop.mp4" veil="rgba(26,26,28,0.25)" mode="play" />
 
-      {/* דסקטופ: הכרטיס צמוד לפינה התחתונה. מובייל: הזמנה + כפתור — הגינה נשארת הכוכבת */}
+      {/* דסקטופ: הכרטיס צמוד לפינה התחתונה. מובייל: הזמנה + כפתור - הגינה נשארת הכוכבת */}
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl items-end px-6 pb-14 pt-24 md:justify-end md:pb-12">
         {IS_MOBILE ? (
           <div className="cta-fade w-full text-center" style={{ textShadow: '0 2px 14px rgba(0,0,0,0.75)' }}>
             <h2 className="text-[1.8rem] font-black leading-tight text-white">
               הכל מתחיל <span className="text-brand">בשיחה אחת.</span>
             </h2>
-            <p className="mt-2 text-[15px] font-medium text-white/95">שיחת ייעוץ ראשונה — ללא עלות וללא התחייבות.</p>
+            <p className="mt-2 text-[15px] font-medium text-white/95">שיחת ייעוץ ראשונה - ללא עלות וללא התחייבות.</p>
             <button
               type="button"
               onClick={() => setOpenForm(true)}
@@ -180,12 +180,12 @@ export default function Contact() {
             </div>
           </div>
         ) : (
-          // scale מהתחתית — הכרטיס יושב למטה ולא מטפס עד סרגל הניווט
+          // scale מהתחתית - הכרטיס יושב למטה ולא מטפס עד סרגל הניווט
           <div className="cta-fade w-full max-w-sm origin-bottom md:scale-[0.8]">{formCard}</div>
         )}
       </div>
 
-      {/* מובייל: הטופס כחלון צף מעל הדף — נסגר רק ב-X (לא במגע בחוץ,
+      {/* מובייל: הטופס כחלון צף מעל הדף - נסגר רק ב-X (לא במגע בחוץ,
           כדי שסגירת המקלדת לא תעיף את הטופס באמצע מילוי) */}
       {IS_MOBILE && openForm && (
         <div className="fixed inset-0 z-[140] flex items-center justify-center bg-ink/60 px-5 backdrop-blur-sm">

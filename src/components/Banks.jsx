@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger)
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 const IS_MOBILE = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
 
-// כל שיתופי הפעולה של כרמית — בנקים, ביטוח וגופי מימון (כל לוגו מופיע פעם אחת בלבד)
+// כל שיתופי הפעולה של כרמית - בנקים, ביטוח וגופי מימון (כל לוגו מופיע פעם אחת בלבד)
 const banks = [
   { name: 'בנק הפועלים', logo: '/logos/hapoalim.png' },
   { name: 'בנק לאומי', logo: '/logos/leumi.png' },
@@ -35,9 +35,9 @@ const banks = [
   { name: 'פריסבי מימון', logo: '/logos/freesbe.svg' },
 ]
 
-// פריסת נתיבים: עמודות קבועות × שורות במרווח אחיד — אפס חפיפות מובטח
+// פריסת נתיבים: עמודות קבועות × שורות במרווח אחיד - אפס חפיפות מובטח
 // (כל הלוגואים נסחפים באותו קצב, אז המרווחים נשמרים לנצח).
-// אילו לוגואים באילו משבצות — מוגרל מחדש בכל טעינת דף.
+// אילו לוגואים באילו משבצות - מוגרל מחדש בכל טעינת דף.
 const LANES_DESKTOP = [2, 16, 30, 44, 58, 72, 86]
 const LANES_MOBILE = [4, 37, 70]
 function buildScatter() {
@@ -69,14 +69,14 @@ function buildScatter() {
 export default function Banks() {
   const ref = useRef(null)
   const innerRef = useRef(null)
-  // שיתופי פעולה — בלי אפקט הזום; נשאר בדהייה כפי שאושר
+  // שיתופי פעולה - בלי אפקט הזום; נשאר בדהייה כפי שאושר
   useStickyFade(ref, innerRef, { mode: 'fade' })
 
-  // בכל טעינת דף — שיבוץ אקראי של הלוגואים במשבצות (בלי חפיפות)
+  // בכל טעינת דף - שיבוץ אקראי של הלוגואים במשבצות (בלי חפיפות)
   const layout = useMemo(buildScatter, [])
 
   // תנועה בסגנון Wolverine: הלוגואים נסחפים למעלה תמידית,
-  // גלילה למטה מאיצה אותם — גלילה למעלה הופכת את הכיוון
+  // גלילה למטה מאיצה אותם - גלילה למעלה הופכת את הכיוון
   useEffect(() => {
     const section = ref.current
     const cards = Array.from(section.querySelectorAll('.bank-float'))
@@ -103,7 +103,7 @@ export default function Banks() {
       target *= 0.85
       const h = section.offsetHeight
       const range = h + pad * 2
-      // במובייל הסחיפה מהירה יותר — שיעברו יותר לוגואים בזמן שהסקשן על המסך
+      // במובייל הסחיפה מהירה יותר - שיעברו יותר לוגואים בזמן שהסקשן על המסך
       const drift = IS_MOBILE ? 2.6 : 1.2
       state.forEach((s) => {
         s.y -= drift + vel * 0.09
@@ -147,10 +147,10 @@ export default function Banks() {
       ref={ref}
       className="relative min-h-[254vh] scroll-mt-28 md:min-h-[190vh]"
     >
-      {/* פרק 2 במסע: מהלובי אל המטבח — מאחורי צעיף בהיר, הלוגואים צפים מעליו */}
-      {/* בלי overflow-hidden על הסקשן (הורג sticky) — החיתוך עבר לשכבת הלוגואים */}
+      {/* פרק 2 במסע: מהלובי אל המטבח - מאחורי צעיף בהיר, הלוגואים צפים מעליו */}
+      {/* בלי overflow-hidden על הסקשן (הורג sticky) - החיתוך עבר לשכבת הלוגואים */}
       <RoomVideo src="/videos/jB_kitchen.mp4" veil="rgba(247,245,242,0.82)" />
-      {/* לוגואים דהויים שקועים בצבע הדף — צפים למעלה, מגיבים לגלילה (במובייל: פחות וקטן יותר) */}
+      {/* לוגואים דהויים שקועים בצבע הדף - צפים למעלה, מגיבים לגלילה (במובייל: פחות וקטן יותר) */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {layout.map((s, i) => (
           <div
@@ -183,10 +183,10 @@ export default function Banks() {
         </h2>
         <p className="banks-title mt-6 max-w-xl text-lg leading-relaxed text-charcoal/70">
           גישה למגוון בנקים, חברות ביטוח וגופי מימון מאפשרת לי להתאים עבורכם
-          את הפתרון הנכון ביותר — ללא מחויבות לגוף פיננסי אחד.
+          את הפתרון הנכון ביותר - ללא מחויבות לגוף פיננסי אחד.
         </p>
 
-        {/* במובייל אין רשת סטטית — רק הלוגואים הצפים מספרים את הסיפור */}
+        {/* במובייל אין רשת סטטית - רק הלוגואים הצפים מספרים את הסיפור */}
       </div>
     </section>
   )

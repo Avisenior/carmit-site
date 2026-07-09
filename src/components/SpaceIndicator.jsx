@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// אינדיקטור חללים בסגנון Meridian — גלולת זכוכית קבועה בקצה השמאלי,
+// אינדיקטור חללים בסגנון Meridian - גלולת זכוכית קבועה בקצה השמאלי,
 // נקודה לכל חלל בבית, ושם החלל הנוכחי מתחלף כשהגלילה עוברת חדר.
 const spaces = [
   { id: 'hero', label: 'הבית' },
@@ -25,7 +25,7 @@ export default function SpaceIndicator() {
           }
         })
       },
-      // רצועת אמצע המסך — הסקשן שחוצה אותה הוא הפעיל
+      // רצועת אמצע המסך - הסקשן שחוצה אותה הוא הפעיל
       { rootMargin: '-45% 0px -45% 0px' },
     )
     spaces.forEach((s) => {
@@ -40,7 +40,7 @@ export default function SpaceIndicator() {
       className="fixed left-3 top-1/2 z-[80] hidden -translate-y-1/2 flex-col items-center gap-2.5 rounded-full border border-white/15 bg-ink/45 px-2 py-4 backdrop-blur-md md:left-5 md:flex"
       aria-label="ניווט בין חללי הבית"
     >
-      {/* שם החלל הנוכחי — אנכי, דסקטופ בלבד */}
+      {/* שם החלל הנוכחי - אנכי, דסקטופ בלבד */}
       <span
         className="mb-1.5 hidden text-[11px] font-bold tracking-[0.25em] text-white/85 md:block"
         style={{ writingMode: 'vertical-rl' }}

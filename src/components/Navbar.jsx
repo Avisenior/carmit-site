@@ -14,7 +14,7 @@ const links = [
 const WA = 'https://wa.me/972523770476?text=%D7%94%D7%99%D7%99%20%D7%9B%D7%A8%D7%9E%D7%99%D7%AA%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5'
 
 // דסקטופ: בראש הדף בר מלא, בגלילה גלולה כהה קומפקטית (סגנון Wolverine).
-// מובייל: בראש הדף בר מלא; בגלילה — רק כפתור המבורגר עגול בפינה.
+// מובייל: בראש הדף בר מלא; בגלילה - רק כפתור המבורגר עגול בפינה.
 // התפריט במובייל נפתח כחלון צף בתבנית של טופס צור-הקשר.
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -32,14 +32,14 @@ export default function Navbar() {
     return off
   }, [])
 
-  // טבעת התקדמות — כמה מהמסע בבית כבר עברתם
+  // טבעת התקדמות - כמה מהמסע בבית כבר עברתם
   const R = 15
   const C = 2 * Math.PI * R
   const compact = scrolled
 
   return (
     <header className="pointer-events-none fixed top-0 z-50 w-full">
-      {/* ===== הבר / הגלולה — בדסקטופ תמיד; במובייל רק בראש הדף ===== */}
+      {/* ===== הבר / הגלולה - בדסקטופ תמיד; במובייל רק בראש הדף ===== */}
       <div className={`flex w-full justify-center ${compact ? 'hidden md:flex' : ''}`}>
         <div
           className={`pointer-events-auto transition-all duration-700 [transition-timing-function:cubic-bezier(0.32,0.72,0,1)] ${
@@ -49,7 +49,7 @@ export default function Navbar() {
           }`}
         >
           <nav className="flex items-center justify-between gap-3" aria-label="ניווט ראשי">
-            {/* לוגו — צד ימין; בראש הדף קו הגג יושב מעל השם, בגלולה נשאר רק הסמל */}
+            {/* לוגו - צד ימין; בראש הדף קו הגג יושב מעל השם, בגלולה נשאר רק הסמל */}
             <a href="#main" className={`flex ${compact ? 'items-center gap-2.5' : 'flex-col items-start gap-0'}`}>
               <RoofLogo className={`transition-all duration-700 ${compact ? 'h-7 w-11' : 'h-7 w-11 mr-2 -mb-1.5'}`} />
               <span
@@ -146,7 +146,7 @@ export default function Navbar() {
         </>
       )}
 
-      {/* ===== התפריט — חלון צף בתבנית טופס צור-הקשר ===== */}
+      {/* ===== התפריט - חלון צף בתבנית טופס צור-הקשר ===== */}
       {open && (
         <div
           className="pointer-events-auto fixed inset-0 z-[140] flex items-center justify-center bg-ink/60 px-6 backdrop-blur-sm lg:hidden"
