@@ -68,7 +68,7 @@ export default function About() {
               src={`${BASE}/carmit-cutout.png`}
               alt="כרמית סקג'יו — יועצת משכנתאות"
               loading="lazy"
-              className="h-32 w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-40"
+              className="h-[6.4rem] w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-32"
               style={{ WebkitMaskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)' }}
             />
             <div className="pb-2">
