@@ -33,6 +33,26 @@ body {
   overflow-x: clip;
 }
 
+/* ===== קרוסלת המלצות - marquee אינסופי חלק (בלי איפוס JS) ===== */
+/* המסילה מכילה 2 עותקים זהים; הזזה של 50% = עותק אחד בדיוק, ואז loop ל-0
+   בלי קפיצה כי העותק השני זהה לראשון. linear = מהירות קבועה, בלי האטות. */
+@keyframes tst-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.tst-marquee {
+  animation: tst-marquee 55s linear infinite;
+  will-change: transform;
+}
+/* עצירה בריחוף (דסקטופ) - לקריאה נוחה */
+.tst-marquee-wrap:hover .tst-marquee {
+  animation-play-state: paused;
+}
+
 /* chevron herringbone pattern - echoes the business card background */
 .chevron-bg {
   background-image: repeating-linear-gradient(

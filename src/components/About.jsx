@@ -59,8 +59,8 @@ export default function About() {
       {/* פרק 1 במסע: ההגעה והכניסה - מהחזית אל הלובי הכפול */}
       <RoomVideo src="/videos/jA_entry.mp4" veil="rgba(26,26,28,0.5)" />
       {/* התוכן נצמד למרכז המסך ונמוג אחרי אמצע הסקשן (בדסקטופ) */}
-      <div ref={innerRef} className="relative z-10 flex min-h-screen w-full items-center px-6 py-24 md:sticky md:top-0 md:py-0">
-      <div className="mx-auto grid w-full max-w-6xl -translate-y-[4vh] items-center gap-6 md:translate-y-0 lg:grid-cols-2 lg:gap-12">
+      <div ref={innerRef} className="relative z-10 flex min-h-screen w-full items-center px-6 py-6 md:sticky md:top-0 md:px-14 md:py-0">
+      <div className="grid w-full items-center gap-4 lg:grid-cols-2 lg:gap-12">
         <div>
           {/* הפורטרט צמוד לקצה הימני של הכרטיסיה, התווית משמאלו */}
           <div className="about-fade flex items-end justify-start gap-3">
@@ -69,7 +69,7 @@ export default function About() {
               src={`${BASE}/carmit-cutout.png`}
               alt="כרמית סקג'יו - יועצת משכנתאות"
               loading="lazy"
-              className="h-[6.4rem] w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-32"
+              className="h-16 w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-32"
               style={{ WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 96%)', maskImage: 'linear-gradient(to bottom, #000 55%, transparent 96%)' }}
             />
             <div className="pb-2 text-right">
@@ -78,7 +78,7 @@ export default function About() {
               <span className="mt-0.5 block text-xs font-medium text-white/55">יועצת משכנתאות מוסמכת</span>
             </div>
           </div>
-          <h2 className="about-fade mt-5 text-3xl font-black leading-tight text-white md:text-5xl">
+          <h2 className="about-fade mt-4 text-2xl font-black leading-tight text-white md:mt-5 md:text-5xl">
             נעים להכיר,
             <br />
             אני כרמית סקג'יו.
@@ -89,12 +89,11 @@ export default function About() {
             את הסיטואציות המורכבות ביותר.
           </p>
           <p className="about-fade mt-3 text-sm leading-relaxed text-white/85 md:mt-4 md:text-lg">
-            היום, אני מביאה את הניסיון, הקשרים והחשיבה מחוץ לקופסא - ישר אליכם.
-            בין אם מדובר ברכישה, בנייה, שיפוץ, איחוד הלוואות או מינוף להשקעה:
-            אתם ממשיכים בשגרת החיים העמוסה שלכם, ואני דואגת להגשה מושלמת, קיצור
-            תהליכים, חיסכון של מאות אלפי שקלים ושקט נפשי מוחלט.
+            היום, אני מביאה את הניסיון והקשרים ישר אליכם. אתם ממשיכים בשגרת
+            החיים העמוסה שלכם, ואני דואגת להגשה מושלמת, קיצור תהליכים, חיסכון
+            של מאות אלפי שקלים ושקט נפשי מוחלט.
           </p>
-          <a href="#contact" className="about-fade btn-primary mt-5 md:mt-8">
+          <a href="#contact" className="about-fade btn-primary mt-5 md:mt-8 md:mr-48">
             בואו נדבר
           </a>
         </div>
@@ -105,15 +104,15 @@ export default function About() {
             <Tilt
               as="article"
               key={p.title}
-              className="about-fade w-72 shrink-0 snap-center rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[2rem] sm:bg-white/10 sm:p-7 sm:backdrop-blur-md"
+              className="about-fade w-52 shrink-0 snap-center rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[2rem] sm:bg-white/10 sm:p-7 sm:backdrop-blur-md"
             >
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand/90">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand/90 sm:mb-4 sm:h-11 sm:w-11">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
               </div>
-              <h3 className="text-lg font-extrabold text-white">{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-white/75">{p.text}</p>
+              <h3 className="text-base font-extrabold text-white sm:text-lg">{p.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/75 sm:mt-2 sm:text-base">{p.text}</p>
             </Tilt>
           ))}
         </div>

@@ -19,6 +19,11 @@ const links = [
     url: 'https://app.wisecard.co.il/calc/carmitskajo',
   },
   {
+    title: 'מדריך: הפקת דוח יתרת משכנתא',
+    desc: 'שלב אחר שלב - איך מוציאים את הדוח מכל בנק',
+    url: `${import.meta.env.BASE_URL}madrich-yitrot.html`,
+  },
+  {
     title: 'נסח טאבו - רשות מקרקעי ישראל',
     desc: 'הזמנת נסח רישום מקרקעין אונליין',
     url: 'https://www.gov.il/he/service/land_registration_extract',
@@ -32,11 +37,6 @@ const links = [
     title: 'התאחדות יועצי המשכנתאות',
     desc: 'הפרופיל שלי במאגר יועצי המשכנתאות המוסמכים',
     url: 'https://hfca.org.il/%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%97%D7%99%D7%A4%D7%95%D7%A9/?adv_loaction=all&adv_name=%D7%9B%D7%A8%D7%9E%D7%99%D7%AA+%D7%A1%D7%A7%D7%92',
-  },
-  {
-    title: 'בדיקת זכאות לסיוע בדיור',
-    desc: 'משרד הבינוי והשיכון - תוכניות סיוע וזכאות',
-    url: 'https://www.gov.il/he/departments/ministry_of_construction_and_housing',
   },
   {
     title: 'מדד המחירים לצרכן - הלמ"ס',
@@ -85,7 +85,7 @@ export default function Links() {
         </div>
 
         {/* במובייל: מדף אופקי נגלל; בדסקטופ: רשת בגובה אחיד (auto-rows-fr) */}
-        <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-6 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:auto-rows-fr sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-6 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:auto-rows-fr sm:grid-cols-2 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {links.map((l) => (
             <Tilt
               as="a"
@@ -93,16 +93,16 @@ export default function Links() {
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="lnk-fade group flex h-full w-72 shrink-0 snap-center items-start justify-between gap-4 rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 shadow-card backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[2rem] sm:bg-white/10 sm:p-7 sm:backdrop-blur-xl"
+              className="lnk-fade group flex h-full w-72 shrink-0 snap-center items-start justify-between gap-3 rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 shadow-card backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[1.5rem] sm:bg-white/10 sm:p-5 sm:backdrop-blur-xl"
             >
               <span>
-                <span className="block font-extrabold leading-snug text-white group-hover:text-brand-light">
+                <span className="block text-[15px] font-extrabold leading-snug text-white group-hover:text-brand-light">
                   {l.title}
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-white/70">{l.desc}</span>
+                <span className="mt-1.5 block text-[13px] leading-relaxed text-white/70">{l.desc}</span>
               </span>
               <span
-                className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-brand-light transition-all duration-300 group-hover:-translate-x-1 group-hover:bg-brand group-hover:text-white"
+                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-brand-light transition-all duration-300 group-hover:-translate-x-1 group-hover:bg-brand group-hover:text-white"
                 aria-hidden="true"
               >
                 ←

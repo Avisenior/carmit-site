@@ -6,11 +6,23 @@ import { onAnyScroll } from '../lib/smoothScroll.js'
 //   (סקייל + עלייה קלה אל מרכז המסך), ננעלת במרכז, ואז מתפוגגת כמו ב-HERO.
 // mode="fade": כניסה/יציאה בדהייה בלבד (שיתופי פעולה - נשאר כמו שאושר).
 // אם התוכן גבוה מהמסך - זרימה רגילה כדי שלא ייחתך.
-export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5, mobileEnterProgress = null } = {}) {
+export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span = 0.25, mode = 'zoom', enterStart = 0.5, mobileEnterProgress = null, staticMobile = false } = {}) {
   useEffect(() => {
     const el = innerRef.current
     const sec = sectionRef.current
     if (!el || !sec) return
+
+    // staticMobile: במובייל משאירים את התוכן בזרימה רגילה (בלי fixed/fade/zoom).
+    // מנגנון ה-fixed שביר ב-iOS (סרגל הכתובת משנה את חלון הראות והתוכן נעלם) -
+    // לסקשנים קריטיים עדיף רינדור רגיל שנראה תמיד.
+    if (staticMobile && window.matchMedia('(max-width: 767px)').matches) {
+      el.style.position = ''
+      el.style.opacity = ''
+      el.style.visibility = ''
+      el.style.transform = ''
+      el.style.height = ''
+      return
+    }
 
     // האם התוכן גולש מקופסת המסך של עצמו? (השוואה ל-innerHeight נשברת ב-iOS -
     // סרגל הכתובות מקטין אותו מתחת ל-100vh והאפקט היה מכבה את עצמו במכשיר אמיתי)
@@ -60,5 +72,5 @@ export default function useStickyFade(sectionRef, innerRef, { start = 0.55, span
     onScroll()
     const off = onAnyScroll(onScroll)
     return off
-  }, [sectionRef, innerRef, start, span, mode, enterStart, mobileEnterProgress])
+  }, [sectionRef, innerRef, start, span, mode, enterStart, mobileEnterProgress, staticMobile])
 }

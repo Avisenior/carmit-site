@@ -136,8 +136,9 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero-stagger mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-            במקום לרוץ בין בנקים ומסמכים - תנו למי שניהלה את המערכת מבפנים
-            להשיג לכם את המשכנתא המשתלמת ביותר.
+            במקום לרוץ בין בנקים ומסמכים -
+            <br />
+            תנו למי שניהלה את המערכת מבפנים להשיג לכם את המשכנתא המשתלמת ביותר.
           </p>
           <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4">
             <a

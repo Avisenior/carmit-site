@@ -51,6 +51,28 @@ if (typeof document !== 'undefined') {
     const travel = Math.max(0, el.offsetHeight - window.innerHeight)
     lenis.scrollTo(top + travel * 0.25, { duration: 1.3 })
   })
+
+  // כניסה עם עוגן בכתובת (למשל /CARMIT/#links בחזרה מהמדריך): קפיצה מיידית
+  // לסקשן (אותו offset של 25% כמו בקליק), בלי לעבור את המסע מההתחלה.
+  const jumpToHashOnLoad = () => {
+    const hash = window.location.hash
+    if (!hash || hash.length < 2) return
+    const el = document.querySelector(hash)
+    if (!el) return
+    const go = () => {
+      const top = el.getBoundingClientRect().top + window.scrollY
+      const travel = Math.max(0, el.offsetHeight - window.innerHeight)
+      lenis.scrollTo(top + travel * 0.25, { immediate: true })
+      // מכריחים את אפקטי הגלילה (useStickyFade וכו') לחשב מחדש במיקום החדש
+      window.dispatchEvent(new Event('scroll'))
+    }
+    // כמה מעברים - אחרי שהפריסה, הפונטים והווידאו מתייצבים
+    go()
+    setTimeout(go, 80)
+    setTimeout(go, 350)
+  }
+  if (document.readyState === 'complete') jumpToHashOnLoad()
+  else window.addEventListener('load', jumpToHashOnLoad, { once: true })
 }
 
 // מנוי גלילה כפול - window וגם Lenis (pitfall 4: אחד לבד מפספס עדכונים).

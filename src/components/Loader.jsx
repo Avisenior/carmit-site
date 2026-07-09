@@ -4,7 +4,11 @@ import gsap from 'gsap'
 // מסך טעינה ממותג: קו הגג של כרמית משרטט את עצמו בכתום,
 // השם עולה אות-אות, מונה אחוזים עדין - ואז המסך נפתח כווילון כלפי מעלה.
 export default function Loader() {
-  const [gone, setGone] = useState(false)
+  // כניסה עם עוגן בכתובת (למשל חזרה מהמדריך ל-#links) - מדלגים על הלואדר לגמרי
+  // וקופצים ישר לסקשן, בלי לעבור את כל המסע מחדש.
+  const [gone, setGone] = useState(
+    () => typeof window !== 'undefined' && window.location.hash.length > 1,
+  )
   const ref = useRef(null)
 
   useEffect(() => {
