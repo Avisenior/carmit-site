@@ -62,7 +62,13 @@ export default function About() {
       <div ref={innerRef} className="relative z-10 flex min-h-screen w-full items-center px-6 py-24 md:sticky md:top-0 md:py-0">
       <div className="mx-auto grid w-full max-w-6xl -translate-y-[4vh] items-center gap-6 md:translate-y-0 lg:grid-cols-2 lg:gap-12">
         <div>
-          <div className="about-fade flex items-end gap-3">
+          <div className="about-fade flex items-end justify-between gap-3">
+            {/* התווית צמודה לימין הכרטיסיה; הפורטרט משמאלה */}
+            <div className="pb-2 text-right">
+              <RoofLogo className="h-6 w-10" stroke="#F5B98C" />
+              <span className="mt-1 block text-sm font-bold uppercase tracking-widest text-brand-light">מי אני</span>
+              <span className="mt-0.5 block text-xs font-medium text-white/55">יועצת משכנתאות מוסמכת</span>
+            </div>
             {/* פורטרט ללא רקע - מתמזג לתוך הסקשן, הבלייזר נמס לרקע בתחתית */}
             <img
               src={`${BASE}/carmit-cutout.png`}
@@ -71,11 +77,6 @@ export default function About() {
               className="h-[6.4rem] w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-32"
               style={{ WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 96%)', maskImage: 'linear-gradient(to bottom, #000 55%, transparent 96%)' }}
             />
-            <div className="pb-2">
-              <RoofLogo className="h-6 w-10" stroke="#F5B98C" />
-              <span className="mt-1 block text-sm font-bold uppercase tracking-widest text-brand-light">מי אני</span>
-              <span className="mt-0.5 block text-xs font-medium text-white/55">יועצת משכנתאות מוסמכת</span>
-            </div>
           </div>
           <h2 className="about-fade mt-5 text-3xl font-black leading-tight text-white md:text-5xl">
             נעים להכיר,
@@ -87,7 +88,7 @@ export default function About() {
             מזמן ניהלתי את תחום המשכנתאות בבנק מוביל, אישרתי אלפי תיקים ופיצחתי
             את הסיטואציות המורכבות ביותר.
           </p>
-          <p className="about-fade mt-3 hidden text-lg leading-relaxed text-white/85 md:mt-4 md:block">
+          <p className="about-fade mt-3 text-sm leading-relaxed text-white/85 md:mt-4 md:text-lg">
             היום, אני מביאה את הניסיון, הקשרים והחשיבה מחוץ לקופסא - ישר אליכם.
             בין אם מדובר ברכישה, בנייה, שיפוץ, איחוד הלוואות או מינוף להשקעה:
             אתם ממשיכים בשגרת החיים העמוסה שלכם, ואני דואגת להגשה מושלמת, קיצור

@@ -19,19 +19,19 @@ const links = [
     url: 'https://app.wisecard.co.il/calc/carmitskajo',
   },
   {
-    title: 'השוואת ריביות משכנתא - בנק ישראל',
-    desc: 'הנתונים הרשמיים של הריביות הממוצעות בכל הבנקים',
-    url: 'https://www.boi.org.il/information/bank-paymnts/financial-education/campaigns/boi-equator/mortgage/',
-  },
-  {
-    title: 'מחשבון מס רכישה - רשות המיסים',
-    desc: 'בדקו כמה מס רכישה תשלמו על הדירה',
-    url: 'https://www.gov.il/he/service/purchase-tax-calculator',
-  },
-  {
     title: 'נסח טאבו - רשות מקרקעי ישראל',
     desc: 'הזמנת נסח רישום מקרקעין אונליין',
     url: 'https://www.gov.il/he/service/land_registration_extract',
+  },
+  {
+    title: 'הזמנת תשריט בית משותף',
+    desc: 'שליפת תשריט הבית המשותף ממאגר רשות האכיפה',
+    url: 'https://fileextractor.justice.gov.il/tabu',
+  },
+  {
+    title: 'התאחדות יועצי המשכנתאות',
+    desc: 'הפרופיל שלי במאגר יועצי המשכנתאות המוסמכים',
+    url: 'https://hfca.org.il/%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%97%D7%99%D7%A4%D7%95%D7%A9/?adv_loaction=all&adv_name=%D7%9B%D7%A8%D7%9E%D7%99%D7%AA+%D7%A1%D7%A7%D7%92',
   },
   {
     title: 'בדיקת זכאות לסיוע בדיור',
