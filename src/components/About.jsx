@@ -62,21 +62,18 @@ export default function About() {
       <div ref={innerRef} className="relative z-10 flex min-h-screen w-full items-center px-6 py-24 md:sticky md:top-0 md:py-0">
       <div className="mx-auto grid w-full max-w-6xl -translate-y-[4vh] items-center gap-6 md:translate-y-0 lg:grid-cols-2 lg:gap-12">
         <div>
-          <div className="about-fade flex items-center gap-4">
-            {/* פורטרט ממוסגר — נוכחות אישית מבלי לפגוע ביוקרה */}
-            <div className="relative shrink-0">
-              <img
-                src={`${BASE}/carmit.jpg`}
-                alt="כרמית סקג'יו — יועצת משכנתאות"
-                loading="lazy"
-                className="h-24 w-24 rounded-[1.4rem] border border-white/15 object-cover object-top shadow-[0_14px_36px_rgba(0,0,0,0.45)] ring-1 ring-brand/30 md:h-28 md:w-28"
-              />
-              <span className="pointer-events-none absolute -bottom-1.5 -left-1.5 h-8 w-8 rounded-full border-2 border-ink bg-brand/90 shadow-lg" aria-hidden="true">
-                <RoofLogo className="h-full w-full p-1.5" stroke="#fff" />
-              </span>
-            </div>
-            <div>
-              <span className="text-sm font-bold uppercase tracking-widest text-brand-light">מי אני</span>
+          <div className="about-fade flex items-end gap-3">
+            {/* פורטרט ללא רקע — מתמזג לתוך הסקשן, הבלייזר נמס לרקע בתחתית */}
+            <img
+              src={`${BASE}/carmit-cutout.png`}
+              alt="כרמית סקג'יו — יועצת משכנתאות"
+              loading="lazy"
+              className="h-32 w-auto shrink-0 object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)] md:h-40"
+              style={{ WebkitMaskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 72%, transparent 100%)' }}
+            />
+            <div className="pb-2">
+              <RoofLogo className="h-6 w-10" stroke="#F5B98C" />
+              <span className="mt-1 block text-sm font-bold uppercase tracking-widest text-brand-light">מי אני</span>
               <span className="mt-0.5 block text-xs font-medium text-white/55">יועצת משכנתאות מוסמכת</span>
             </div>
           </div>
