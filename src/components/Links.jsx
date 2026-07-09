@@ -43,11 +43,6 @@ const links = [
     desc: 'המדד שמשפיע על המסלולים הצמודים שלכם',
     url: 'https://www.cbs.gov.il/he/subjects/Pages/%D7%9E%D7%93%D7%93-%D7%94%D7%9E%D7%97%D7%99%D7%A8%D7%99%D7%9D-%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F.aspx',
   },
-  {
-    title: 'המפקח על הבנקים — פניות הציבור',
-    desc: 'זכויות הלווים מול המערכת הבנקאית',
-    url: 'https://www.boi.org.il/information/public-enquiries-unit/',
-  },
 ]
 
 export default function Links() {
@@ -89,8 +84,8 @@ export default function Links() {
           </h2>
         </div>
 
-        {/* במובייל: מדף אופקי נגלל; בדסקטופ: רשת */}
-        <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-6 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        {/* במובייל: מדף אופקי נגלל; בדסקטופ: רשת בגובה אחיד (auto-rows-fr) */}
+        <div className="-mx-6 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-6 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:auto-rows-fr sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {links.map((l) => (
             <Tilt
               as="a"
@@ -98,7 +93,7 @@ export default function Links() {
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="lnk-fade group flex w-72 shrink-0 snap-center items-start justify-between gap-4 rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 shadow-card backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[2rem] sm:bg-white/10 sm:p-7 sm:backdrop-blur-xl"
+              className="lnk-fade group flex h-full w-72 shrink-0 snap-center items-start justify-between gap-4 rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 shadow-card backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[2rem] sm:bg-white/10 sm:p-7 sm:backdrop-blur-xl"
             >
               <span>
                 <span className="block font-extrabold leading-snug text-white group-hover:text-brand-light">
