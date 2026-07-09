@@ -5,14 +5,28 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 // מנוע הגלילה של המדריך (BERRY CRUNCH / pitfalls.md):
-// Lenis מחליק את גלגלת העכבר (מגע נשאר native — smoothTouch כבוי כברירת מחדל),
-// מונע דרך ה-ticker של GSAP כדי שהסקראב וה-ScrollTrigger מסונכרנים לפריים.
-const lenis = new Lenis({ lerp: 0.075, smoothWheel: true })
-lenis.on('scroll', ScrollTrigger.update)
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000)
-})
-gsap.ticker.lagSmoothing(0)
+// Lenis מחליק את גלגלת העכבר — אבל רק בדסקטופ. במובייל גלילה native טהורה
+// (Lenis גרם לקפיצת "קפיץ" בקצה הדף), עם shim שמפנה ל-scroll הרגיל.
+const IS_TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+
+let lenis
+if (IS_TOUCH || typeof window === 'undefined') {
+  // shim מובייל: אין החלקה, רק חוזה תואם ל-Lenis
+  lenis = {
+    on() {},
+    off() {},
+    raf() {},
+    scrollTo(target, opts = {}) {
+      const top = typeof target === 'number' ? target : (target?.getBoundingClientRect().top + window.scrollY) || 0
+      window.scrollTo({ top, behavior: opts.immediate ? 'auto' : 'smooth' })
+    },
+  }
+} else {
+  lenis = new Lenis({ lerp: 0.075, smoothWheel: true })
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((time) => { lenis.raf(time * 1000) })
+  gsap.ticker.lagSmoothing(0)
+}
 
 if (typeof window !== 'undefined') window.__lenis = lenis
 
