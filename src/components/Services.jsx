@@ -139,7 +139,7 @@ export default function Services() {
                     </span>
                   </span>
                   <span
-                    className={`hidden h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl font-bold transition-all duration-300 md:flex ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl font-bold transition-all duration-300 ${
                       open ? 'rotate-45 bg-brand text-white' : 'bg-white/15 text-white'
                     }`}
                     aria-hidden="true"
@@ -147,18 +147,16 @@ export default function Services() {
                     +
                   </span>
                 </button>
-                {/* במובייל הטקסט תמיד גלוי; בדסקטופ נפתח בלחיצה */}
+                {/* סגור כברירת מחדל בכל המסכים — נפתח בלחיצה */}
                 <div
                   className={`grid transition-all duration-500 ${
-                    open
-                      ? 'mt-4 grid-rows-[1fr] opacity-100'
-                      : 'mt-3 grid-rows-[1fr] opacity-100 md:mt-0 md:grid-rows-[0fr] md:opacity-0'
+                    open ? 'mt-4 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="overflow-hidden">
                     <p className="text-[13px] leading-relaxed text-white/80 md:text-[13.5px] md:leading-[1.6]">{s.text}</p>
                     <a
-                      href="https://wa.me/972523770476?text=%D7%94%D7%99%D7%99%20%D7%9B%D7%A8%D7%9E%D7%99%D7%AA%2C%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%94%D7%AA%D7%90%D7%9E%D7%94"
+                      href={`https://wa.me/972523770476?text=${encodeURIComponent('היי כרמית, רוצה לבדוק התאמה ל' + s.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
