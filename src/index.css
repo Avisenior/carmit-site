@@ -125,6 +125,8 @@ html.custom-cursor label {
   border-radius: 9999px;
   background: #e8813c;
   will-change: transform;
+  /* מוסתר עד תנועת עכבר אמיתית - שלא תופיע נקודה תקועה במכשירי מגע */
+  opacity: 0;
 }
 
 .cursor-ring {
@@ -137,6 +139,21 @@ html.custom-cursor label {
   border: 1.5px solid rgba(232, 129, 60, 0.85);
   transition: width 0.25s, height 0.25s, top 0.25s, left 0.25s, border-color 0.25s;
   will-change: transform;
+  opacity: 0;
+}
+/* נחשף רק אחרי mousemove אמיתי */
+.cursor-live .cursor-dot,
+.cursor-live .cursor-ring {
+  opacity: 1;
+}
+
+/* חסימת ברזל: בכל מכשיר בלי יכולת ריחוף אמיתית (מגע) - הסמן המותאם לא קיים.
+   מונע "נקודה כתומה תקועה" כשמכשיר מגע מדווח בטעות שיש לו עכבר. */
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
 }
 
 .cursor-ring.cursor-ring-active {

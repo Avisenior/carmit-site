@@ -20,7 +20,9 @@ export default function Footer() {
             <span className="block text-lg font-extrabold leading-tight">כרמית סקג'יו</span>
             <span className="block text-xs text-white/60">משנה מסלול, בונה עתיד</span>
           </div>
-          <span className="relative mr-2 flex h-2 w-2">
+          {/* נקודת סטטוס מהבהבת - דסקטופ בלבד. במובייל היא "דלפה" מעל הגינה
+              בגלל ה--mb-[100vh] של וידאו צור-קשר שמושך את הפוטר כלפי מעלה. */}
+          <span className="relative mr-2 hidden h-2 w-2 md:flex">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
           </span>

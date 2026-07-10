@@ -151,6 +151,14 @@ export default function Contact() {
         <a href="tel:0523770476" className="transition-colors hover:text-brand-light">052-3770476</a>
         <a href="mailto:carmit4u2@gmail.com" className="transition-colors hover:text-brand-light">carmit4u2@gmail.com</a>
       </div>
+      <a
+        href="https://avisx-director.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2.5 block text-center text-[10px] text-white/35 transition-colors hover:text-white/60"
+      >
+        האתר נבנה על ידי AvisX Director
+      </a>
     </div>
   )
 

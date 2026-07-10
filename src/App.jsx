@@ -14,6 +14,7 @@ import CustomCursor from './components/CustomCursor.jsx'
 import SpaceIndicator from './components/SpaceIndicator.jsx'
 import Loader from './components/Loader.jsx'
 import AccessibilityWidget from './components/AccessibilityWidget.jsx'
+import SoundToggle from './components/SoundToggle.jsx'
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <SoundToggle />
       <TopButton />
       <SpaceIndicator />
       <AccessibilityWidget />

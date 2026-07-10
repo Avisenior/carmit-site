@@ -7,6 +7,10 @@ import useStickyFade from '../hooks/useStickyFade.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// במובייל דפים פנימיים נפתחים באותו טאב - iOS לא מרשה window.close() על טאב
+// שנפתח מקישור, אז "סגירה" במדריך עובדת עם history.back (משחזר את העמוד בדיוק)
+const IS_TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
+
 const links = [
   {
     title: 'מחשבון זכאות מדינה',
@@ -22,16 +26,12 @@ const links = [
     title: 'מדריך: הפקת דוח יתרת משכנתא',
     desc: 'שלב אחר שלב - איך מוציאים את הדוח מכל בנק',
     url: `${import.meta.env.BASE_URL}madrich-yitrot.html`,
+    internal: true,
   },
   {
     title: 'נסח טאבו - רשות מקרקעי ישראל',
     desc: 'הזמנת נסח רישום מקרקעין אונליין',
     url: 'https://www.gov.il/he/service/land_registration_extract',
-  },
-  {
-    title: 'הזמנת תשריט בית משותף',
-    desc: 'שליפת תשריט הבית המשותף ממאגר רשות האכיפה',
-    url: 'https://fileextractor.justice.gov.il/tabu',
   },
   {
     title: 'התאחדות יועצי המשכנתאות',
@@ -91,8 +91,8 @@ export default function Links() {
               as="a"
               key={l.title}
               href={l.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={l.internal && IS_TOUCH ? undefined : '_blank'}
+              rel={l.internal && IS_TOUCH ? undefined : 'noopener noreferrer'}
               className="lnk-fade group flex h-full w-72 shrink-0 snap-center items-start justify-between gap-3 rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-5 shadow-card backdrop-blur-sm sm:w-auto sm:shrink sm:rounded-[1.5rem] sm:bg-white/10 sm:p-5 sm:backdrop-blur-xl"
             >
               <span>

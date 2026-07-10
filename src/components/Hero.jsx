@@ -7,10 +7,11 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 // פריסה בסגנון הרפרנס: כותרת בצד, כתוביות על המסך (בלי כרטיס),
 // 4 סטטיסטיקות שנטענות בספירה חיה. בגלילה הכיתוב עולה עד אמצע המסך ואז נמוג.
+// word: המונה רץ על מספרים ובסוף מתחלף במילה (בלי מספר)
 const miniStats = [
-  { value: 250, prefix: '', suffix: '+', label: 'משפחות שכבר ליוויתי' },
-  { value: 40, prefix: '₪', suffix: ' מיליון+', label: 'סך החיסכון שהושג ללקוחות' },
-  { value: 7, prefix: '', suffix: '', label: 'בנקים - מול כל המערכת הבנקאית' },
+  { value: 250, prefix: '', suffix: '+', word: 'אלפי', label: 'משפחות שכבר ליוויתי' },
+  { value: 40, prefix: '₪', suffix: ' מיליון+', word: 'מיליוני ₪', label: 'סך החיסכון שהושג ללקוחות' },
+  { value: 7, prefix: '', suffix: '', word: 'עשרות', label: 'בנקים, חברות ביטוח וחברות חוץ בנקאיות' },
   { value: 100, prefix: '', suffix: '%', label: 'עצמאית ובלתי תלויה' },
 ]
 
@@ -45,9 +46,11 @@ export default function Hero() {
           delay: 0.3,
         },
       )
-      // המספרים "נטענים" - ספירה חיה מ-0 לערך
+      // המספרים "נטענים" - ספירה חיה מ-0 לערך; אם מוגדרת מילה - בסוף הספירה
+      // המספר מתחלף בה (והקידומת/סיומת נעלמות)
       gsap.utils.toArray('.hero-stat-num').forEach((el) => {
         const target = Number(el.dataset.value)
+        const word = el.dataset.word
         const obj = { n: 0 }
         gsap.to(obj, {
           n: target,
@@ -56,6 +59,12 @@ export default function Hero() {
           delay: 3.6, // אחרי שהלואדר יורד - כך רואים את הטעינה החיה בכל כניסה לאתר
           onUpdate: () => {
             el.textContent = Math.round(obj.n).toLocaleString('he-IL')
+          },
+          onComplete: () => {
+            if (!word) return
+            el.parentElement.querySelectorAll('.hero-stat-fix').forEach((f) => (f.textContent = ''))
+            gsap.fromTo(el, { opacity: 0.2 }, { opacity: 1, duration: 0.5 })
+            el.textContent = word
           },
         })
       })
@@ -164,9 +173,9 @@ export default function Hero() {
             {miniStats.map((s) => (
               <div key={s.label} className="text-right">
                 <div className="text-2xl font-black text-white md:text-4xl">
-                  {s.prefix}
-                  <span className="hero-stat-num" data-value={s.value}>0</span>
-                  {s.suffix}
+                  <span className="hero-stat-fix">{s.prefix}</span>
+                  <span className="hero-stat-num" data-value={s.value} data-word={s.word || ''}>0</span>
+                  <span className="hero-stat-fix">{s.suffix}</span>
                 </div>
                 <div className="mt-1 max-w-[160px] text-[11px] font-medium leading-snug text-white/65 md:text-sm">
                   {s.label}

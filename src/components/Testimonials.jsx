@@ -58,8 +58,8 @@ export default function Testimonials() {
   const ref = useRef(null)
   const innerRef = useRef(null)
   const mobileScrollRef = useRef(null)
-  // נעילה על המסך בגלילה (כמו שאר הסקשנים). בטוח ב-iOS כי התוכן במובייל הוא
-  // מדף גלילה native (בלי transform שנעלם), כמו הקוביות ב"מי אני" ובקישורים.
+  // נעילה על המסך בגלילה (כמו שאר הסקשנים) - גם במובייל. התוכן במובייל הוא מדף
+  // גלילה native (בלי transform שנעלם ב-iOS), אז הנעילה בטוחה.
   useStickyFade(ref, innerRef)
 
   // מובייל: מדף native (overflow-x) => החלקה חופשית באצבע + גלילה אוטומטית עדינה.
@@ -160,7 +160,7 @@ export default function Testimonials() {
                 לקוחות ממליצים
               </span>
               <h2 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl">
-                משפחות שכבר <span className="text-brand">בדרך הביתה.</span>
+                משפחות שכבר <span className="text-brand">הגיעו הביתה.</span>
               </h2>
             </div>
             <div className="flex items-center gap-3 pb-1">
