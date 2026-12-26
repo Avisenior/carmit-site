@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# llms.txt for AI assistants
-# Sitemap: add after domain is live
+Sitemap: https://www.carmitskajo.com/sitemap.xml

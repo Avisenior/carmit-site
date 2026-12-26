@@ -26,6 +26,7 @@ const services = [
     title: 'מחזור משכנתא',
     short: 'משלמים יותר מדי? בודקים - ללא עלות וללא התחייבות',
     text: 'תנאי השוק והצרכים המשפחתיים משתנים, והמשכנתא שלכם צריכה להשתנות איתם. שולחים אליי את דוח יתרות המשכנתא, ואני מבצעת עבורכם ניתוח מעמיק וחוזרת אליכם עם תובנות ברורות אם ואיפה ניתן לחסוך. (צריכים עזרה בהפקת הדוח? בלשונית הקישורים באתר תמצאו מדריך פשוט להנפקת הדוח מכל הבנקים).',
+    cta: { label: 'בדיקת כדאיות למחזור – ללא עלות', url: 'https://app.wisecard.co.il/c/SimulatorPDF/59d47b9ce555' },
     // גרף/רענון
     icon: 'M4 4v5h5M20 20v-5h-5M4 9a8 8 0 0114-3M20 15a8 8 0 01-14 3',
   },
@@ -155,6 +156,17 @@ export default function Services() {
                 >
                   <div className="overflow-hidden">
                     <p className="whitespace-pre-line text-[13px] leading-relaxed text-white/80 md:text-[13.5px] md:leading-[1.6]">{s.text}</p>
+                    {s.cta && (
+                      <a
+                        href={s.cta.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="mt-3 flex w-full items-center justify-center rounded-full bg-brand px-4 py-2.5 text-center text-[13px] font-bold text-white transition-colors hover:bg-[#d96f28] md:text-sm"
+                      >
+                        {s.cta.label}
+                      </a>
+                    )}
                     <a
                       href={`https://wa.me/972523770476?text=${encodeURIComponent('היי כרמית, רוצה לבדוק התאמה ל' + s.title)}`}
                       target="_blank"
